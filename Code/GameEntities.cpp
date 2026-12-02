@@ -1,9 +1,12 @@
 #include "GameEntities.h"
+#include <stdexcept>
 
 // -------------------- Object class ----------------------
 
-Object::Object(const string& name, int value) {
-	// IMPLEMENT ME
+Object::Object(const string& name, int value) : name_(name), value_(value) {
+
+	if (value <= 0) throw std::invalid_argument("Value cannot be 0 or negative");
+
 
 }
 

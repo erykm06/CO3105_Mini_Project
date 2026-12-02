@@ -4,6 +4,8 @@
 #include <iostream>
 #include <string>
 #include <memory>
+#include <vector>
+#include <stdexcept>
 using std::string;
 using std::unique_ptr;
 
@@ -14,15 +16,11 @@ class Player; // forward declaration so that Object can refer to Player
 class Object {
 public:
 
-	// Default constructor, just to make this release version compilable.
-	// If your implementation is correct this should be removed
-	Object(){};
-
 	// Constructor, specifying the name and the value of an object
 	Object(const string& name, int value);
 
 	// Destructor
-	~Object();
+	virtual ~Object();
 
 	// Return the name of the object
 	string getName() const;
@@ -34,11 +32,16 @@ public:
 	string print() const;
 
 	// Use this object on the given player
-	void use(Player& player);
+	virtual void use(Player& player);
 
 	// Add any member functions if needed
+	virtual string getType() const = 0;
 
 	// Add any protected/private member variables if needed
+private:
+	string name_;
+	int value_;
+
 
 // Overloaded output stream redirection operator, printing the object to
 // the output stream
