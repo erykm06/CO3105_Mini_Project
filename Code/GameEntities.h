@@ -42,7 +42,6 @@ private:
 	string name_;
 	int value_;
 
-
 // Overloaded output stream redirection operator, printing the object to
 // the output stream
 friend std::ostream& operator<<(std::ostream& os, const Object& o);
