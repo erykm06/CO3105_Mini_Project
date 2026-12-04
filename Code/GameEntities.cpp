@@ -6,8 +6,6 @@
 Object::Object(const string& name, int value) : name_(name), value_(value) {
 
 	if (value <= 0) throw std::invalid_argument("Value cannot be 0 or negative");
-
-
 }
 
 Object::~Object() {
@@ -16,15 +14,11 @@ Object::~Object() {
 }
 
 string Object::getName() const {
-	// IMPLEMENT ME
-
-	return ""; // dummy
+	return name_;
 }
 
 int Object::getValue() const {
-	// IMPLEMENT ME
-
-	return -1; // dummy
+	return value_;
 }
 
 string Object::print() const {
