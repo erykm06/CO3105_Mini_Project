@@ -6,3 +6,5 @@
 - Sort of progression where player will face stronger enemies, sort of a round / wave / level system, until they reach the end where they fight the final boss, rather than it being player vs player, (could implement both if there's enough time and have the 2 modes in the menu)
 
 - A brief menu screen, (ASCII text based) where user can select what they want to do, i.e., Play, How to play, option (although doubt anything would be there for such a simple game), and Quit.
+
+- Attacks in the game work with a sort of energy / mana refill system, where over time player and monster have their energy refilled so they can play a multitude of different attacks
