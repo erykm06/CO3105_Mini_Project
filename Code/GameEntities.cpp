@@ -40,7 +40,7 @@ std::ostream& operator<<(std::ostream& os, const Object& o) {
 
 // ------------------- Food class ----------------------
 
-Food::Food(const string& name, int value) {
+Food::Food(const string& name, int value) : Object(name, value) {
 	// IMPLEMENT ME
 
 }
@@ -52,7 +52,7 @@ Food::~Food() {
 
 // ------------------- Weapon class ----------------------
 
-Weapon::Weapon(const string& name, int value) {
+Weapon::Weapon(const string& name, int value) : Object(name, value) {
 	// IMPLEMENT ME
 
 }
@@ -64,7 +64,7 @@ Weapon::~Weapon() {
 
 // ------------------- Armour class ----------------------
 
-Armour::Armour(const string& name, int value) {
+Armour::Armour(const string& name, int value) : Object(name, value) {
 	// IMPLEMENT ME
 
 }
@@ -76,7 +76,7 @@ Armour::~Armour() {
 
 // ------------------- Player class ----------------------
 
-Player::Player(const string& name, int maxHealth) {
+Player::Player(const string& name, int maxHealth) : name_(name), maxHealth_(maxHealth) {
 	// IMPLEMENT ME
 
 }
@@ -140,7 +140,7 @@ bool Player::use(const string& name) {
 
 // ------------------- Fighter class ----------------------
 
-Fighter::Fighter(const string& name, int maxHealth, int attackingPower) {
+Fighter::Fighter(const string& name, int maxHealth, int attackingPower) : Player(name, maxHealth), attackingPower_(attackingPower) {
 	// IMPLEMENT ME
 
 }
@@ -163,7 +163,7 @@ void Fighter::attack(Player& other) {
 
 // ------------------- Healer class ----------------------
 
-Healer::Healer(const string& name, int maxHealth, int healingPower) {
+Healer::Healer(const string& name, int maxHealth, int healingPower) : Player(name, maxHealth), healingPower_(healingPower) {
 	// IMPLEMENT ME
 
 }

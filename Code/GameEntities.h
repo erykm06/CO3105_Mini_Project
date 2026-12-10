@@ -38,7 +38,7 @@ public:
 	virtual string getType() const = 0;
 
 	// Add any protected/private member variables if needed
-private:
+protected:
 	string name_;
 	int value_;
 
@@ -138,6 +138,9 @@ public:
 	// Add any member functions if needed
 
 	// Add any protected or private member variables
+protected:
+	string name_;
+	int maxHealth_;
 
 // Overloaded stream redirection operator, printing the player to
 // the given output stream
@@ -164,7 +167,8 @@ public:
 	// Add any other functions if needed
 
 	// Add any protected/private member variables if needed
-
+private:
+	int attackingPower_;
 };
 
 class Healer : public Player {
@@ -184,7 +188,8 @@ public:
 	// Add any other functions if needed
 
 	// Add any protected/private member variables if needed
-
+private:
+	int healingPower_;
 };
 
 #endif /* GAMEENTITIES_H_ */
