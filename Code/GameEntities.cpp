@@ -87,21 +87,15 @@ Player::~Player() {
 }
 
 string Player::getName() const {
-	// IMPLEMENT ME
-
-	return ""; // dummy
+	return name_;
 }
 
 int Player::getHealth() const {
-	// IMPLEMENT ME
-
-	return -1; // dummy;
+	return health_;
 }
 
 int Player::getMaxHealth() const {
-	// IMPLEMENT ME
-
-	return -1; // dummy;
+	return maxHealth_;
 }
 
 string Player::getInventory() const {
@@ -151,9 +145,7 @@ Fighter::~Fighter() {
 }
 
 int Fighter::getAttackingPower() const {
-	// IMPLEMENT ME
-
-	return -1; // dummy
+	return attackingPower_;
 }
 
 void Fighter::attack(Player& other) {
@@ -174,9 +166,7 @@ Healer::~Healer() {
 }
 
 int Healer::getHealingPower() const {
-	// IMPLEMENT ME
-
-	return -1; // dummy
+	return healingPower_;
 }
 
 void Healer::heal(Player& other) {

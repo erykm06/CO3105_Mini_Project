@@ -140,6 +140,7 @@ public:
 	// Add any protected or private member variables
 protected:
 	string name_;
+	int health_;
 	int maxHealth_;
 
 // Overloaded stream redirection operator, printing the player to
