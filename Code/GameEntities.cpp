@@ -33,9 +33,8 @@ void Object::use(Player& player) {
 }
 
 std::ostream& operator<<(std::ostream& os, const Object& o) {
-	// IMPLEMENT ME
-
-	return os; // dummy
+	os << o.print();
+	return os;
 }
 
 // ------------------- Food class ----------------------
@@ -76,8 +75,9 @@ Armour::~Armour() {
 
 // ------------------- Player class ----------------------
 
-Player::Player(const string& name, int maxHealth) : name_(name), maxHealth_(maxHealth) {
-	// IMPLEMENT ME
+Player::Player(const string& name, int maxHealth) : name_(name), health_(maxHealth), maxHealth_(maxHealth) {
+	
+	if (maxHealth <= 0) throw std::invalid_argument("Health cannot be 0 or negative");
 
 }
 

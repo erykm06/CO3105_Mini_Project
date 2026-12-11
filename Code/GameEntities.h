@@ -44,10 +44,7 @@ protected:
 
 // Overloaded output stream redirection operator, printing the object to
 // the output stream
-friend std::ostream& operator<<(std::ostream& os, const Object& o) {
-	os << o;
-	return os;
-}
+friend std::ostream& operator<<(std::ostream& os, const Object& o);
 
 // You can also "friend" other classes
 
