@@ -48,6 +48,10 @@ Food::~Food() {
 
 }
 
+string Food::getType() const {
+	return "Food";
+}
+
 // ------------------- Weapon class ----------------------
 
 Weapon::Weapon(const string& name, int value) : Object(name, value) {
@@ -60,6 +64,10 @@ Weapon::~Weapon() {
 
 }
 
+string Weapon::getType() const {
+	return "Weapon";
+}
+
 // ------------------- Armour class ----------------------
 
 Armour::Armour(const string& name, int value) : Object(name, value) {
@@ -70,6 +78,10 @@ Armour::Armour(const string& name, int value) : Object(name, value) {
 Armour::~Armour() {
 	// IMPLEMENT ME
 
+}
+
+string Armour::getType() const {
+	return "Armour";
 }
 
 // ------------------- Player class ----------------------

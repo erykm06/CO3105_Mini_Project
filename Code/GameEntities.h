@@ -59,7 +59,7 @@ public:
 	~Food();
 
 	// Add any member functions if needed
-
+	string getType() const override;
 	// Add any protected/private member variables if needed
 
 };
@@ -73,7 +73,7 @@ public:
 	~Weapon();
 
 	// Add any member functions if needed
-
+	string getType() const override;
 	// Add any protected/private member variables if needed
 
 };
@@ -87,7 +87,7 @@ public:
 	~Armour();
 
 	// Add any member functions if needed
-
+	string getType() const override;
 	// Add any protected/private member variables if needed
 
 };
