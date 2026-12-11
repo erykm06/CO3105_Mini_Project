@@ -39,8 +39,6 @@ std::ostream& operator<<(std::ostream& os, const Object& o) {
 // ------------------- Food class ----------------------
 
 Food::Food(const string& name, int value) : Object(name, value) {
-	// IMPLEMENT ME
-
 }
 
 Food::~Food() {
@@ -116,9 +114,7 @@ string Player::getInventory() const {
 }
 
 string Player::print() const {
-	// IMPLEMENT ME
-
-	return ""; // dummy
+	//return "Name: "+name_+"\n"+"Type: "+getType()
 }
 
 std::ostream& operator<<(std::ostream& os, const Player& p) {
@@ -146,7 +142,8 @@ bool Player::use(const string& name) {
 // ------------------- Fighter class ----------------------
 
 Fighter::Fighter(const string& name, int maxHealth, int attackingPower) : Player(name, maxHealth), attackingPower_(attackingPower) {
-	// IMPLEMENT ME
+	
+	if (maxHealth <= 0 && attackingPower <= 0) throw std::invalid_argument("Health and attacking power must be positive.");
 
 }
 
@@ -167,7 +164,8 @@ void Fighter::attack(Player& other) {
 // ------------------- Healer class ----------------------
 
 Healer::Healer(const string& name, int maxHealth, int healingPower) : Player(name, maxHealth), healingPower_(healingPower) {
-	// IMPLEMENT ME
+	
+	if (maxHealth <= 0 && healingPower <= 0) throw std::invalid_argument("Health and healing power must be positive.");
 
 }
 
