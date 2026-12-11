@@ -23,7 +23,7 @@ int Object::getValue() const {
 }
 
 string Object::print() const {
-	return name_+","+' '+"type: "+' '+getType()+","+' '+"value: "+std::to_string(value_);
+	return name_+","+' '+"type: "+getType()+","+' '+"value: "+std::to_string(value_);
 }
 
 void Object::use(Player& player) {
