@@ -114,14 +114,12 @@ string Player::getInventory() const {
 }
 
 string Player::print() const {
-	//return "Name: "+name_+"\n"+"Type: "+getType()
-	return "";
+	return "Name: "+name_+"\n"+"Type: "+getPlayerType()+"\n"+"Health: "+health_+"/"+maxHealth_+"\n";
 }
 
 std::ostream& operator<<(std::ostream& os, const Player& p) {
-	// IMPLEMENT ME
-
-	return os; // dummy
+	os << p.print();
+	return os;
 }
 
 void Player::pickup(unique_ptr<Object> p) {

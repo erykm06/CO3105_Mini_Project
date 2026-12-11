@@ -129,6 +129,7 @@ public:
 	bool use(const string& name);
 
 	// Add any member functions if needed
+	virtual string getPlayerType() const = 0;
 
 	// Add any protected or private member variables
 protected:
@@ -159,6 +160,7 @@ public:
 	void attack(Player& other);
 
 	// Add any other functions if needed
+	string getPlayerType() const override;
 
 	// Add any protected/private member variables if needed
 private:
@@ -180,6 +182,7 @@ public:
 	void heal(Player& other);
 
 	// Add any other functions if needed
+	string getPlayerType() const override;
 
 	// Add any protected/private member variables if needed
 private:
