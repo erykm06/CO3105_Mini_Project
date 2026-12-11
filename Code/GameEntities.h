@@ -97,10 +97,6 @@ public:
 class Player {
 public:
 
-	// Default constructor, just to make this release version compilable.
-	// If your implementation is correct this should be removed
-	Player(){};
-
 	// Constructor, specifying the name and max health of the player
 	Player(const string& name, int maxHealth);
 

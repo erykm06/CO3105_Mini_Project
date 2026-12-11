@@ -115,6 +115,7 @@ string Player::getInventory() const {
 
 string Player::print() const {
 	//return "Name: "+name_+"\n"+"Type: "+getType()
+	return "";
 }
 
 std::ostream& operator<<(std::ostream& os, const Player& p) {
