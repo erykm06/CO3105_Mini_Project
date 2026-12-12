@@ -10,8 +10,6 @@ Object::Object(const string& name, int value) : name_(name), value_(value) {
 }
 
 Object::~Object() {
-	// IMPLEMENT ME
-
 }
 
 string Object::getName() const {
@@ -27,8 +25,6 @@ string Object::print() const {
 }
 
 void Object::use(Player& player) {
-	// IMPLEMENT ME
-
 }
 
 std::ostream& operator<<(std::ostream& os, const Object& o) {
@@ -53,8 +49,6 @@ string Food::getType() const {
 // ------------------- Weapon class ----------------------
 
 Weapon::Weapon(const string& name, int value) : Object(name, value) {
-	// IMPLEMENT ME
-
 }
 
 Weapon::~Weapon() {
@@ -139,6 +133,11 @@ bool Player::use(const string& name) {
 	return use(name, *this); // call the 2-paramater version above
 }
 
+string Player::getPlayerType() const {
+	return "Player";
+}
+
+
 // ------------------- Fighter class ----------------------
 
 Fighter::Fighter(const string& name, int maxHealth, int attackingPower) : Player(name, maxHealth), attackingPower_(attackingPower) {
@@ -161,6 +160,10 @@ void Fighter::attack(Player& other) {
 
 }
 
+string Fighter::getPlayerType() const {
+	return "Fighter";
+}
+
 // ------------------- Healer class ----------------------
 
 Healer::Healer(const string& name, int maxHealth, int healingPower) : Player(name, maxHealth), healingPower_(healingPower) {
@@ -181,4 +184,8 @@ int Healer::getHealingPower() const {
 void Healer::heal(Player& other) {
 	// IMPLEMENT ME
 
+}
+
+string Healer::getPlayerType() const {
+	return "Healer";
 }
