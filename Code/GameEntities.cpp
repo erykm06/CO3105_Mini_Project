@@ -38,8 +38,6 @@ Food::Food(const string& name, int value) : Object(name, value) {
 }
 
 Food::~Food() {
-	// IMPLEMENT ME
-
 }
 
 string Food::getType() const {
@@ -52,8 +50,6 @@ Weapon::Weapon(const string& name, int value) : Object(name, value) {
 }
 
 Weapon::~Weapon() {
-	// IMPLEMENT ME
-
 }
 
 string Weapon::getType() const {
@@ -68,8 +64,6 @@ Armour::Armour(const string& name, int value) : Object(name, value) {
 }
 
 Armour::~Armour() {
-	// IMPLEMENT ME
-
 }
 
 string Armour::getType() const {
@@ -85,8 +79,6 @@ Player::Player(const string& name, int maxHealth) : name_(name), health_(maxHeal
 }
 
 Player::~Player() {
-	// IMPLEMENT ME
-
 }
 
 string Player::getName() const {
@@ -150,8 +142,6 @@ Fighter::Fighter(const string& name, int maxHealth, int attackingPower) : Player
 }
 
 Fighter::~Fighter() {
-	// IMPLEMENT ME
-
 }
 
 int Fighter::getAttackingPower() const {
@@ -182,8 +172,6 @@ Healer::Healer(const string& name, int maxHealth, int healingPower) : Player(nam
 }
 
 Healer::~Healer() {
-	// IMPLEMENT ME
-
 }
 
 int Healer::getHealingPower() const {
