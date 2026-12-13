@@ -145,7 +145,7 @@ string Player::getPlayerType() const {
 
 Fighter::Fighter(const string& name, int maxHealth, int attackingPower) : Player(name, maxHealth), attackingPower_(attackingPower) {
 	
-	if (maxHealth <= 0 && attackingPower <= 0) throw std::invalid_argument("Health and attacking power must be positive.");
+	if (attackingPower <= 0) throw std::invalid_argument("Attacking power must be positive.");
 
 }
 
@@ -177,7 +177,7 @@ string Fighter::print() const {
 
 Healer::Healer(const string& name, int maxHealth, int healingPower) : Player(name, maxHealth), healingPower_(healingPower) {
 	
-	if (maxHealth <= 0 && healingPower <= 0) throw std::invalid_argument("Health and healing power must be positive.");
+	if (healingPower <= 0) throw std::invalid_argument("Healing power must be positive.");
 
 }
 
