@@ -101,7 +101,7 @@ public:
 	Player(const string& name, int maxHealth);
 
 	// Destructor
-	~Player();
+	virtual ~Player();
 
 	// Return the name of the player
 	string getName() const;
@@ -113,7 +113,7 @@ public:
 	int getMaxHealth() const;
 
 	// Return a string giving details of a player
-	string print() const;
+	virtual string print() const;
 
 	// Return a string listing all objects this player owns
 	string getInventory() const;
@@ -136,6 +136,9 @@ protected:
 	string name_;
 	int health_;
 	int maxHealth_;
+
+	Weapon* weapon_ = nullptr;
+	Armour* armour_ = nullptr;
 
 // Overloaded stream redirection operator, printing the player to
 // the given output stream

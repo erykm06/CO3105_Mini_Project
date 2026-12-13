@@ -108,8 +108,7 @@ string Player::getInventory() const {
 }
 
 string Player::print() const {
-	return "";
-	//return "Name: "+name_+"\n"+"Type: "+getPlayerType()+"\n"+"Health: "+health_+"/"+maxHealth_+"\n";
+	return "Name: "+name_+"\n"+"Type: "+getPlayerType()+"\n"+"Health: "+std::to_string(health_)+"/"+std::to_string(maxHealth_);
 }
 
 std::ostream& operator<<(std::ostream& os, const Player& p) {
