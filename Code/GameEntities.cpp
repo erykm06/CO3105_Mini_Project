@@ -112,7 +112,7 @@ string Player::print() const {
 	if (armour_ != nullptr) armourName = armour_->getName();
 
 	return "Name: "+name_+"\n"+"Type: "+getPlayerType()+"\n"+"Health: "+std::to_string(health_)+"/"+std::to_string(maxHealth_)+
-	"\n"+"Weapon in use: "+"\n"+"Armour in use: "+armourName;
+	"\n"+"Armour in use: "+armourName;
 }
 
 std::ostream& operator<<(std::ostream& os, const Player& p) {
@@ -165,6 +165,12 @@ void Fighter::attack(Player& other) {
 
 string Fighter::getPlayerType() const {
 	return "Fighter";
+}
+
+string Fighter::print() const {
+	string weaponName = "none";
+	if (weapon_ != nullptr) weaponName = weapon_->getName();
+	return Player::print()+"\n"+"Weapon in use: "+weaponName;
 }
 
 // ------------------- Healer class ----------------------

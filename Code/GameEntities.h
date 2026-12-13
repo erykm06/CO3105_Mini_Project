@@ -167,6 +167,9 @@ public:
 	// Add any other functions if needed
 	string getPlayerType() const override;
 
+	string print() const override;			/*Used to print the weapon for the fighter,
+											separately to the healer, who doesn't have a weapon*/
+
 	// Add any protected/private member variables if needed
 private:
 	int attackingPower_;
