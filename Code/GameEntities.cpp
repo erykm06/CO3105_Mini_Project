@@ -108,7 +108,11 @@ string Player::getInventory() const {
 }
 
 string Player::print() const {
-	return "Name: "+name_+"\n"+"Type: "+getPlayerType()+"\n"+"Health: "+std::to_string(health_)+"/"+std::to_string(maxHealth_);
+	string armourName = "none";
+	if (armour_ != nullptr) armourName = armour_->getName();
+
+	return "Name: "+name_+"\n"+"Type: "+getPlayerType()+"\n"+"Health: "+std::to_string(health_)+"/"+std::to_string(maxHealth_)+
+	"\n"+"Weapon in use: "+"\n"+"Armour in use: "+armourName;
 }
 
 std::ostream& operator<<(std::ostream& os, const Player& p) {
