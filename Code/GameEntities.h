@@ -145,7 +145,9 @@ protected:
 friend std::ostream& operator<<(std::ostream& os, const Player& p);
 
 // You can "friend" other classes
-
+friend class Food;
+friend class Weapon;
+friend class Armour;
 };
 
 class Fighter : public Player {
