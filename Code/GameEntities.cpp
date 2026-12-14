@@ -185,6 +185,7 @@ void Fighter::attack(Player& other) {
 	int damage = attackingPower_;
 	if(weapon_ != nullptr) damage += weapon_->getValue();
 	if(other.armour_ != nullptr) damage -= other.armour_->getValue();
+	if(damage < 0) damage = 0;											//Stops strong armour actually healing the player when they're attacked.
 
 	other.health_ -= damage;
 	if(other.health_ < 0) other.health_ = 0;
