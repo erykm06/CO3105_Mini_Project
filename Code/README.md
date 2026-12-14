@@ -11,5 +11,10 @@
 
 # Overview of the game implementation for Part 2
 
-## 1. Menu
+## Design changes since Week 10 Checkpoint submission
+
+## 1. Menu (Play, How to Play and Quit Game)
+
+Upon running the game, the player will be welcomed with a Menu screen, where they have 3 choices, 1. to Play the game straight away, 2. read up on what the game is and how it's played, 3. to Quit the game. Depending on which key the user enters (1-3) it'll take them to that section, if user selects a different key it'll reprompt them to select (1-3).
+
 
