@@ -1,4 +1,4 @@
-# What the game is and how to play it (completed after custom game implementation)
+#What the game is and how to play it (completed after custom game implementation)
 
 ## Initial ideas of what game will feature
 - Power-up system where specific items will affect things such as, temporarily boost player health, increase damage for a set amount of time, these will expire after a brief moment to balance the game and not make it too OP.
