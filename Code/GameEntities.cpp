@@ -125,6 +125,10 @@ bool Player::use(const string& name) {
 	return use(name, *this); // call the 2-paramater version above
 }
 
+bool Player::isDead() const {
+	return health_ <= 0;
+}
+
 // ------------------- Fighter class ----------------------
 
 Fighter::Fighter(const string& name, int maxHealth, int attackingPower) : Player(name, maxHealth), attackingPower_(attackingPower) {

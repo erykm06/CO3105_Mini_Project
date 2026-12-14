@@ -131,6 +131,8 @@ public:
 	// Add any member functions if needed
 	virtual string getPlayerType() const = 0;
 
+	bool isDead() const;
+
 	// Add any protected or private member variables
 protected:
 	string name_;
