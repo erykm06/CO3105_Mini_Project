@@ -172,7 +172,7 @@ int Fighter::getAttackingPower() const {
 
 void Fighter::attack(Player& other) {
 	if (isDead()) throw std::logic_error("Player is already dead!");
-	if (other.isDead()) throw std::logic_error("Stop! Stop!"+other.getName()+"is already dead.");
+	if (other.isDead()) throw std::logic_error("Stop! Stop! "+other.getName()+" is already dead.");
 
 	int damage = attackingPower_;
 	if(weapon_ != nullptr) damage += weapon_->getValue();
