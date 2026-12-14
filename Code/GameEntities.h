@@ -5,7 +5,7 @@
 #include <string>
 #include <memory>
 #include <vector>
-#include <stdexcept>
+
 using std::string;
 using std::unique_ptr;
 
@@ -129,7 +129,7 @@ public:
 	bool use(const string& name);
 
 	// Add any member functions if needed
-	virtual string getPlayerType() const;
+	virtual string getPlayerType() const = 0;
 
 	// Add any protected or private member variables
 protected:
