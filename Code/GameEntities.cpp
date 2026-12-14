@@ -179,6 +179,7 @@ void Fighter::attack(Player& other) {
 	if(other.armour_ != nullptr) damage -= other.armour_->getValue();
 
 	other.health_ -= damage;
+	if(other.health_ < 0) other.health_ = 0;
 }
 
 string Fighter::getPlayerType() const {
