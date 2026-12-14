@@ -180,7 +180,7 @@ public:
 	string getPlayerType() const override;
 
 	string print() const override;			/*Used to print the weapon for the fighter,
-											separately to the healer, who doesn't have a weapon*/
+											separately to the healer, who can't use weapons so it shouldn't display it*/
 
 	// Add any protected/private member variables if needed
 private:

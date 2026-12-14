@@ -132,8 +132,13 @@ void Player::pickup(unique_ptr<Object> p) {
 bool Player::use(const string& name, Player& player) {
 	if (isDead()) throw std::logic_error("Player is already dead!");
 
+	auto entry = inventory_.find(name);
+	if (entry == inventory_.end()) return false;
 
-	return false; // dummy
+	entry->second->use(player);
+	if (dynamic_cast<Food*>(entry->second.get()) != nullptr) inventory_.erase(entry);
+
+	return true;
 }
 
 bool Player::use(const string& name) {
