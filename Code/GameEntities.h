@@ -60,6 +60,8 @@ public:
 
 	// Add any member functions if needed
 	string getType() const override;
+
+	void use(Player& player) override;
 	// Add any protected/private member variables if needed
 
 };
@@ -74,6 +76,8 @@ public:
 
 	// Add any member functions if needed
 	string getType() const override;
+
+	void use(Player& player) override;
 	// Add any protected/private member variables if needed
 
 };
@@ -88,6 +92,8 @@ public:
 
 	// Add any member functions if needed
 	string getType() const override;
+
+	void use(Player& player) override;
 	// Add any protected/private member variables if needed
 
 };

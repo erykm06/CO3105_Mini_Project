@@ -44,6 +44,11 @@ string Food::getType() const {
 	return "Food";
 }
 
+void Food::use(Player& player) {
+	player.health_ += value_;
+	if (player.health_ > player.maxHealth_) player.health_ = player.maxHealth_;
+}
+
 // ------------------- Weapon class ----------------------
 
 Weapon::Weapon(const string& name, int value) : Object(name, value) {
@@ -56,6 +61,10 @@ string Weapon::getType() const {
 	return "Weapon";
 }
 
+void Weapon::use(Player& player) {
+	player.weapon_ = this;
+}
+
 // ------------------- Armour class ----------------------
 
 Armour::Armour(const string& name, int value) : Object(name, value) {
@@ -66,6 +75,10 @@ Armour::~Armour() {
 
 string Armour::getType() const {
 	return "Armour";
+}
+
+void Armour::use(Player& player) {
+	player.armour_ = this;
 }
 
 // ------------------- Player class ----------------------
@@ -114,11 +127,11 @@ void Player::pickup(unique_ptr<Object> p) {
 
 	string itemName = p->getName();
 	inventory_[itemName] = std::move(p);
-
 }
 
 bool Player::use(const string& name, Player& player) {
-	// IMPLEMENT ME
+	if (isDead()) throw std::logic_error("Player is already dead!");
+
 
 	return false; // dummy
 }
