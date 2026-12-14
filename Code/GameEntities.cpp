@@ -207,8 +207,13 @@ int Healer::getHealingPower() const {
 }
 
 void Healer::heal(Player& other) {
-	// IMPLEMENT ME
+	if (isDead()) throw std::logic_error("Player is already dead!");
+	if (other.isDead()) throw std::logic_error("Stop! Stop! "+other.getName()+" is already dead.");
 
+	int healingAmount = healingPower_;
+	other.health_ += healingAmount;
+	
+	if(other.health_ > other.maxHealth_) other.health_ = other.maxHealth_;
 }
 
 string Healer::getPlayerType() const {
