@@ -110,7 +110,10 @@ std::ostream& operator<<(std::ostream& os, const Player& p) {
 }
 
 void Player::pickup(unique_ptr<Object> p) {
-	// IMPLEMENT ME
+	if (isDead()) throw std::logic_error("Player is already dead!"); 
+
+	string itemName = p->getName();
+	inventory_[itemName] = std::move(p);
 
 }
 
