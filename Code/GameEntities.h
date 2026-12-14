@@ -160,6 +160,9 @@ friend std::ostream& operator<<(std::ostream& os, const Player& p);
 friend class Food;
 friend class Weapon;
 friend class Armour;
+
+friend class Fighter; 	//Used for attack function
+friend class Healer;	//Used for heal function
 };
 
 class Fighter : public Player {
