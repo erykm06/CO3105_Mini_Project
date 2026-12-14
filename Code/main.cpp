@@ -20,6 +20,18 @@ void menu() {
 	while(running) {
 		cout << CLS;
 		cout << "Part 2 Game" << endl << "1 - Play Game" << endl << "2 - How to Play" << endl << "3 - Quit Game" << endl;
+		cout << "Enter your choice: ";
+		
+		string choice;
+		getline(cin, choice);
+
+		if(choice == "1") play();
+		else if(choice == "2") howToPlay();
+		else if(choice == "3") running = false;
+		else {
+			cout << "Invalid Choice!";
+			pause();
+		}
 	}
 }
 
