@@ -140,6 +140,10 @@ protected:
 	Weapon* weapon_ = nullptr;
 	Armour* armour_ = nullptr;
 
+	std::map<string, unique_ptr<Object>> inventory_; 	/*Using a map instead of vector for the inventory for part 1 
+														as items will be automatically sorted in alphabetical order instead of
+														having to implement a lambda function for sorting*/
+
 // Overloaded stream redirection operator, printing the player to
 // the given output stream
 friend std::ostream& operator<<(std::ostream& os, const Player& p);
