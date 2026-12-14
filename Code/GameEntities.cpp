@@ -69,6 +69,9 @@ string Weapon::getType() const {
 	return "Weapon";
 }
 
+/*Using a new weapon replaces the one that's currently in use,
+or equips the new weapon if it was empty. The old weapon stays in the inventory and can be 
+reselected later, so only one weapon can be used at a time.*/
 void Weapon::use(Player& player) {
 	player.weapon_ = this;
 }
@@ -85,6 +88,7 @@ string Armour::getType() const {
 	return "Armour";
 }
 
+//Same logic as already explained in Weapon::use
 void Armour::use(Player& player) {
 	player.armour_ = this;
 }
@@ -182,13 +186,15 @@ void Fighter::attack(Player& other) {
 	if (isDead()) throw std::logic_error("Player is already dead!");
 	if (other.isDead()) throw std::logic_error("Stop! Stop! "+other.getName()+" is already dead.");
 
+	/*Damage = attacking power + weapon damage value − target's armour value (min. 0), 
+	then subtracted from the target's health (min. 0).*/
 	int damage = attackingPower_;
 	if(weapon_ != nullptr) damage += weapon_->getValue();
 	if(other.armour_ != nullptr) damage -= other.armour_->getValue();
 	if(damage < 0) damage = 0;											//Stops strong armour actually healing the player when they're attacked.
 
 	other.health_ -= damage;
-	if(other.health_ < 0) other.health_ = 0;
+	if(other.health_ < 0) other.health_ = 0;							//If damage received causes the player's health to go below zero, set it to 0 to pass test cases.
 }
 
 string Fighter::getPlayerType() const {
