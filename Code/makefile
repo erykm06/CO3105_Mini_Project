@@ -8,11 +8,14 @@ CXX     = g++
 CXXFLAGS = -Wall -O0 -g -std=c++17
 
 All: all
-all: main GameTesterMain
+all: main GameTesterMain Game
 
-# The two executables
+# The two executables (now three as I add the game for part 2)
 main: main.cpp GameEntities.o
 	$(CXX) $(CXXFLAGS) main.cpp GameEntities.o -o main
+
+Game: Game.cpp GameEntities.o
+	$(CXX) $(CXXFLAGS) Game.cpp GameEntities.o -o Game
 
 GameTesterMain: GameTesterMain.cpp GameEntities.o GameTester.o
 	$(CXX) $(CXXFLAGS) GameTesterMain.cpp GameEntities.o GameTester.o -o GameTesterMain
@@ -26,8 +29,8 @@ GameTester.o: GameTester.cpp GameTester.h GameEntities.h
 
 # Some cleanup functions, invoked by typing "make clean" or "make deepclean"
 deepclean:
-	rm -f *~ *.o GameTesterMain main *.stackdump
+	rm -f *~ *.o GameTesterMain main Game *.stackdump
 
 clean:
-	rm -f *.o GameTesterMain main
+	rm -f *.o GameTesterMain main Game
 

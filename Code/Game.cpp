@@ -1,0 +1,50 @@
+#include <iostream>
+#include <vector>
+#include <memory>
+#include <cstdlib>
+#include <time.h>
+#include "GameEntities.h"
+using namespace std;
+
+#define CLS "\033[2J\033[H"
+
+void pause() {
+	cout << "Press enter to try again." << endl;
+	string s;
+	getline(cin, s);
+}
+
+void play() {
+
+}
+
+void howToPlay() {
+
+}
+
+void menu() {
+
+	bool running = true;
+	while(running) {
+		cout << "Part 2 Game" << endl << "\n" << "1 - Play Game" << endl << "2 - How to Play" << endl << "3 - Quit Game" << endl;
+		cout << "\n" << "Enter your choice: ";
+		
+		string choice;
+		getline(cin, choice);
+
+		if(choice == "1") play();
+		else if(choice == "2") howToPlay();
+		else if(choice == "3") running = false;
+		else {
+			cout << "Invalid Choice!" << endl;
+			pause();
+		}
+	}
+}
+
+int main() {
+
+	srand(time(0));
+	menu();
+
+}
