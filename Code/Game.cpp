@@ -9,17 +9,19 @@ using namespace std;
 #define CLS "\033[2J\033[H"
 
 void pause() {
-	cout << "Press enter to try again." << endl;
+	cout << "Press enter to return." << endl;
 	string s;
 	getline(cin, s);
 }
 
 void play() {
-
+    cout << "S00N" << endl;
+    pause();
 }
 
 void howToPlay() {
-
+    cout << "S00N" << endl;
+    pause();
 }
 
 void menu() {
