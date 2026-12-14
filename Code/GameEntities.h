@@ -37,6 +37,8 @@ public:
 	// Add any member functions if needed
 	virtual string getType() const = 0;
 
+	virtual bool isConsumed() const;
+
 	// Add any protected/private member variables if needed
 protected:
 	string name_;
@@ -62,6 +64,8 @@ public:
 	string getType() const override;
 
 	void use(Player& player) override;
+
+	bool isConsumed() const override;
 	// Add any protected/private member variables if needed
 
 };
@@ -183,7 +187,8 @@ public:
 	string getPlayerType() const override;
 
 	string print() const override;			/*Used to print the weapon for the fighter,
-											separately to the healer, who can't use weapons so it shouldn't display it*/
+											healers can't attack regardless whether they have 
+											a weapon so it won't be printed for them*/
 
 	// Add any protected/private member variables if needed
 private:

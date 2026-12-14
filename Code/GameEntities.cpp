@@ -27,6 +27,10 @@ string Object::print() const {
 void Object::use(Player& player) {
 }
 
+bool Object::isConsumed() const {
+	return false;
+}
+
 std::ostream& operator<<(std::ostream& os, const Object& o) {
 	os << o.print();
 	return os;
@@ -47,6 +51,10 @@ string Food::getType() const {
 void Food::use(Player& player) {
 	player.health_ += value_;
 	if (player.health_ > player.maxHealth_) player.health_ = player.maxHealth_;
+}
+
+bool Food::isConsumed() const {
+	return true;
 }
 
 // ------------------- Weapon class ----------------------
@@ -142,7 +150,7 @@ bool Player::use(const string& name, Player& player) {
 	if (entry == inventory_.end()) return false;
 
 	entry->second->use(player);
-	if (dynamic_cast<Food*>(entry->second.get()) != nullptr) inventory_.erase(entry);
+	if (entry->second->isConsumed()) inventory_.erase(entry);
 
 	return true;
 }
