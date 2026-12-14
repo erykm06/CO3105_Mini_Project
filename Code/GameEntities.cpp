@@ -59,8 +59,6 @@ string Weapon::getType() const {
 // ------------------- Armour class ----------------------
 
 Armour::Armour(const string& name, int value) : Object(name, value) {
-	// IMPLEMENT ME
-
 }
 
 Armour::~Armour() {
@@ -75,7 +73,6 @@ string Armour::getType() const {
 Player::Player(const string& name, int maxHealth) : name_(name), health_(maxHealth), maxHealth_(maxHealth) {
 	
 	if (maxHealth <= 0) throw std::invalid_argument("Health cannot be 0 or negative");
-
 }
 
 Player::~Player() {
@@ -133,7 +130,6 @@ bool Player::use(const string& name) {
 Fighter::Fighter(const string& name, int maxHealth, int attackingPower) : Player(name, maxHealth), attackingPower_(attackingPower) {
 	
 	if (attackingPower <= 0) throw std::invalid_argument("Attacking power must be positive.");
-
 }
 
 Fighter::~Fighter() {
@@ -163,7 +159,6 @@ string Fighter::print() const {
 Healer::Healer(const string& name, int maxHealth, int healingPower) : Player(name, maxHealth), healingPower_(healingPower) {
 	
 	if (healingPower <= 0) throw std::invalid_argument("Healing power must be positive.");
-
 }
 
 Healer::~Healer() {
