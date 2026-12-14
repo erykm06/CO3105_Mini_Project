@@ -37,7 +37,8 @@ public:
 	// Add any member functions if needed
 	virtual string getType() const = 0;
 
-	virtual bool isConsumed() const;
+	virtual bool isConsumed() const;		/*virtual so Player::use doesn't have to check item types, 
+											and that new item types just override it*/
 
 	// Add any protected/private member variables if needed
 protected:
@@ -141,7 +142,8 @@ public:
 	// Add any member functions if needed
 	virtual string getPlayerType() const = 0;
 
-	bool isDead() const;
+	bool isDead() const;						/*A check that is used in pickup, use, attack and heal, so I don't have to rewrite
+												if health <= 0 everytime in those sections*/
 
 	// Add any protected or private member variables
 protected:
@@ -149,6 +151,8 @@ protected:
 	int health_;
 	int maxHealth_;
 
+	/*The inventory will take care of freeing these once the player object / item is removed, 
+	so they shouldn't be manually deleted, in player and not fighter as any player can use weapons or armour*/
 	Weapon* weapon_ = nullptr;
 	Armour* armour_ = nullptr;
 
