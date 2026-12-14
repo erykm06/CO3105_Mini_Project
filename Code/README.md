@@ -15,6 +15,8 @@
 
 ## 1. Menu (Play, How to Play and Quit Game)
 
+To run the game for part 2 of this project, write ./Game instead of ./main in the terminal as you would've done for part 1. The menu should show up and run.
+
 Upon running the game, the player will be welcomed with a Menu screen, where they have 3 choices, 1. to Play the game straight away, 2. read up on what the game is and how it's played, 3. to Quit the game. Depending on which key the user enters (1-3) it'll take them to that section, if user selects a different key it'll reprompt them to select (1-3).
 
 
