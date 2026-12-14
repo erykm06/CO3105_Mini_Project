@@ -104,9 +104,15 @@ int Player::getMaxHealth() const {
 }
 
 string Player::getInventory() const {
-	// IMPLEMENT ME
+	string inventoryText = "";
 
-	return ""; // dummy
+	for(const auto& entry : inventory_) {
+		if(inventoryText != "") {
+			inventoryText += "\n";
+		}
+		inventoryText += entry.second->print();
+	}
+	return inventoryText;
 }
 
 string Player::print() const {
