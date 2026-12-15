@@ -15,6 +15,13 @@ void pause() {
 	getline(cin, s);
 }
 
+void draw(const vector<string>& gridLayout, const pair<int,int>& playerInitialPos) {
+    
+    for(int i=0; i<gridLayout.size();i++) {
+        
+    }
+}
+
 void play() {
     vector<string>gridLayout = {
         "##################.#",
