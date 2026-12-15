@@ -88,10 +88,15 @@ unique_ptr<Fighter> characterBuilder(const string& className, int health, int po
 }
 
 unique_ptr<Fighter> chooseCharacter() {
-    
-  
 
+    vector<unique_ptr<Fighter>> candidates;
 
+    //Making 3 different initial character classes for the user to choose from, each having their own strengths and weaknesses.
+    candidates.push_back(characterBuilder("Knight",75,15,"Rusty Sword",8));
+    candidates.push_back(characterBuilder("Archer",55,11,"Bow",16));
+    candidates.push_back(characterBuilder("Ninja",40,8,"Shurikens",22));
+
+    cout << "------Choose Your Character------";
 }
 
 void play() {
