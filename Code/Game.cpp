@@ -74,6 +74,20 @@ void playerMove(const vector<string>& gridLayout, pair<int,int>& playerPos, cons
 
 }
 
+
+unique_ptr<Fighter> characterBuilder(const string& className, int health, int power, const string& weaponName, int weaponDamage) {
+
+    unique_ptr<Fighter> character = make_unique<Fighter>(className, health, power);
+    unique_ptr<Weapon> weapon = make_unique<Weapon>(weaponName, weaponDamage);
+}
+
+unique_ptr<Fighter> chooseCharacter() {
+    
+  
+
+
+}
+
 void play() {
     bool playing = true;
 
