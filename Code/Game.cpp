@@ -29,11 +29,24 @@ void draw(const vector<string>& gridLayout, const pair<int,int>& playerPos) {
     }   
 }
 
-void move() {
-    
+void playerMove(const vector<string>& gridLayout, pair<int,int>& playerPos, const string& keyPressed) {
+    int newRow = playerPos.first;
+    int newCol = playerPos.second;
+
+    if(keyPressed == "W") newRow--;
+    else if(keyPressed == "A") newCol--;
+    else if(keyPressed == "S") newRow++;
+    else if(keyPressed == "D") newCol++;
+    else {
+        cout << "Invalid Move." << endl;
+        pause();
+        return;
+    }
 }
 
 void play() {
+    bool playing = true;
+
     vector<string>gridLayout = {
         "##################.#",
         "#..................#",
@@ -48,8 +61,20 @@ void play() {
     };
 
     pair<int,int> playerPos = {9,1};
-    draw(gridLayout,playerPos);
-    pause();
+    
+    while(playing) {
+        draw(gridLayout,playerPos);
+        cout << "Move (W/A/S/D) or press Q to Quit" << endl;
+        string keyPressed;
+        getline(cin, keyPressed);
+
+        if(keyPressed == "Q") playing = false;
+        else {
+            playerMove(gridLayout, playerPos, keyPressed);
+        }
+    }
+
+
 }
 
 void howToPlay() {
