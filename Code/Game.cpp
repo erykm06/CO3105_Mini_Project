@@ -104,6 +104,8 @@ unique_ptr<Fighter> chooseCharacter() {
         cout << "Health: " << candidates[i]->getMaxHealth() << endl;
         cout << "Attacking Power: " << candidates[i]->getAttackingPower() << endl;
         cout << "Weapon: " << candidates[i]->getInventory() << endl;
+        cout << "FYI: The damage the character you choose will deal is the Attacking Power + Weapon Value" << endl;
+        cout << "i.e., 8 + 22 = 30 total for Ninja" << endl;
     }
     
     string choice;
