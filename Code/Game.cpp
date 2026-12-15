@@ -9,17 +9,24 @@ using namespace std;
 
 #define CLS "\033[2J\033[H"
 
+const char playerSymbol = '^';
+
 void pause() {
 	cout << "Press enter to return." << endl;
 	string s;
 	getline(cin, s);
 }
 
-void draw(const vector<string>& gridLayout, const pair<int,int>& playerInitialPos) {
+void draw(const vector<string>& gridLayout, const pair<int,int>& playerPos) {
     
-    for(int i=0; i<gridLayout.size();i++) {
-        
-    }
+    for(int row=0; row<gridLayout.size();row++) {
+        for(int col=0; col<gridLayout[row].size();col++) {
+            if(row == playerPos.first && col == playerPos.second) cout << playerSymbol;
+            else {
+                cout << gridLayout[row][col];
+            }   
+        } cout << endl; 
+    }   
 }
 
 void play() {
@@ -35,7 +42,10 @@ void play() {
         "#..................#",
         "#.##################"
     };
-    pair<int,int> playerInitialPos = {9,1};
+
+    pair<int,int> playerPos = {9,1};
+    draw(gridLayout,playerPos);
+    pause();
 }
 
 void howToPlay() {
