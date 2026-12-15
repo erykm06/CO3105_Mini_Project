@@ -86,7 +86,7 @@ void play() {
         string keyPressed;
         getline(cin, keyPressed);
 
-        transform(keyPressed.begin(), keyPressed.end(), keyPressed.begin(), ::tolower); //So that user can also use lowercase inputs and the game still works.
+        transform(keyPressed.begin(), keyPressed.end(), keyPressed.begin(), ::tolower); //convert input to lowercase so for example 'W' and 'w' both work
 
         if(keyPressed == "q") playing = false;
         else {

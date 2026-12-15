@@ -221,4 +221,20 @@ private:
 	int healingPower_;
 };
 
+class Enemy : public Fighter {
+public:
+	//Constructor, bit different to the others as enemies will have their own symbol on the grid to identify them
+	Enemy(const string& name, int maxHealth, int attackingPower, char symbol);
+
+	//Destructor
+	~Enemy();
+
+	string getPlayerType() const override;
+
+	char getSymbol() const;
+
+private:
+	char symbol_;
+};
+
 #endif /* GAMEENTITIES_H_ */
