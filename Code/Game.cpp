@@ -96,11 +96,34 @@ unique_ptr<Fighter> chooseCharacter() {
     candidates.push_back(characterBuilder("Archer",55,11,"Bow",16));
     candidates.push_back(characterBuilder("Ninja",40,8,"Shurikens",22));
 
-    cout << "------Choose Your Character------";
+    //Menu for character selection after the player chooses to play the game
+    cout << "------Choose Your Character------" << endl;
+
+    for(int i=0; i<static_cast<int>(candidates.size()); i++) {
+        cout<< i+1 << "." << candidates[i]->getName() << endl;
+        cout << "Health: " << candidates[i]->getMaxHealth() << endl;
+        cout << "Attacking Power: " << candidates[i]->getAttackingPower() << endl;
+        cout << "Weapon: " << candidates[i]->getInventory() << endl;
+    }
+    
+    string choice;
+    bool entryValid = false;
+
+    while(entryValid) {
+        cout << "Choose 1, 2 or 3: " << endl;
+        getline(cin, choice);
+        if(choice == "1" || "2" || "3") entryValid = true;
+        else {
+            cout << "Invalid Choice!" << endl;
+        }
+    }
+    return std::move(candidates[stoi(choice)-1]);
 }
 
 void play() {
     bool playing = true;
+
+    unique_ptr<Fighter> mainCharacter = chooseCharacter();
 
     vector<string>gridLayout = {
         "##################.#",
@@ -117,7 +140,6 @@ void play() {
 
     pair<int,int> playerPos = {9,1};
 
-    Fighter hero("Him",100,15);
     
     map<pair<int,int>, unique_ptr<Enemy>> enemies;
     enemies[{8,7}] = make_unique<Enemy>("noob",30,5,'N');
