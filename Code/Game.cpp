@@ -44,6 +44,22 @@ void playerMove(const vector<string>& gridLayout, pair<int,int>& playerPos, cons
         pause();
         return;
     }
+
+    if(newRow < 0 || newRow >= static_cast<int>(gridLayout.size()) || newCol < 0 || newCol >= static_cast<int>(gridLayout[newRow].size())) {
+        cout << "Can't go that way!" << endl;
+        pause();
+        return;
+    }
+
+    if(gridLayout[newRow][newCol] == '#') {
+        cout << "You'd hit the wall..." << endl;
+        pause();
+        return;
+    }
+
+    playerPos.first = newRow;
+    playerPos.second = newCol;
+
 }
 
 void play() {
