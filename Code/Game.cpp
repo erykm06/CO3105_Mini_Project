@@ -2,6 +2,8 @@
 #include <vector>
 #include <memory>
 #include <utility>
+#include <algorithm>
+#include <cctype>
 #include <cstdlib>
 #include <time.h>
 #include "GameEntities.h"
@@ -33,10 +35,10 @@ void playerMove(const vector<string>& gridLayout, pair<int,int>& playerPos, cons
     int newRow = playerPos.first;
     int newCol = playerPos.second;
 
-    if(keyPressed == "W") newRow--;
-    else if(keyPressed == "A") newCol--;
-    else if(keyPressed == "S") newRow++;
-    else if(keyPressed == "D") newCol++;
+    if(keyPressed == "w") newRow--;
+    else if(keyPressed == "a") newCol--;
+    else if(keyPressed == "s") newRow++;
+    else if(keyPressed == "d") newCol++;
     else {
         cout << "Invalid Move." << endl;
         pause();
@@ -68,7 +70,9 @@ void play() {
         string keyPressed;
         getline(cin, keyPressed);
 
-        if(keyPressed == "Q") playing = false;
+        transform(keyPressed.begin(), keyPressed.end(), keyPressed.begin(), ::tolower); //So that user can also use lowercase inputs and the game still works.
+
+        if(keyPressed == "q") playing = false;
         else {
             playerMove(gridLayout, playerPos, keyPressed);
         }
