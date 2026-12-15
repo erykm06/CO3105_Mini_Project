@@ -100,13 +100,17 @@ unique_ptr<Fighter> chooseCharacter() {
     cout << "------Choose Your Character------" << endl;
 
     for(int i=0; i<static_cast<int>(candidates.size()); i++) {
-        cout<< i+1 << "." << candidates[i]->getName() << endl;
+        cout << i+1 << "." << candidates[i]->getName() << endl;
+        cout << "\n";
         cout << "Health: " << candidates[i]->getMaxHealth() << endl;
         cout << "Attacking Power: " << candidates[i]->getAttackingPower() << endl;
         cout << "Weapon: " << candidates[i]->getInventory() << endl;
+        cout << "\n";
     }
+    cout << "\n";
     cout << "FYI: The damage the character you choose will deal is the Attacking Power + Weapon Value" << endl;
     cout << "i.e., 8 + 22 = 30 total for Ninja" << endl;
+    cout << "\n";
     
     string choice;
     bool entryValid = false;
