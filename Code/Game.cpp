@@ -109,7 +109,7 @@ unique_ptr<Fighter> chooseCharacter() {
     string choice;
     bool entryValid = false;
 
-    while(entryValid) {
+    while(!entryValid) {
         cout << "Choose 1, 2 or 3: " << endl;
         getline(cin, choice);
         if(choice == "1" || "2" || "3") entryValid = true;
