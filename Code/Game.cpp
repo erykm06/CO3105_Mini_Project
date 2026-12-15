@@ -1,5 +1,6 @@
 #include <iostream>
 #include <vector>
+#include <map>
 #include <memory>
 #include <utility>
 #include <algorithm>
@@ -19,13 +20,17 @@ void pause() {
 	getline(cin, s);
 }
 
-void draw(const vector<string>& gridLayout, const pair<int,int>& playerPos) {
+void draw(const vector<string>& gridLayout, const pair<int,int>& playerPos, const map<pair<int,int>, unique_ptr<Enemy>>& enemies) {
     
     for(int row=0; row<static_cast<int>(gridLayout.size()); row++) {
         for(int col=0; col<static_cast<int>(gridLayout[row].size()); col++) {
             if(row == playerPos.first && col == playerPos.second) cout << playerSymbol;
             else {
-                cout << gridLayout[row][col];
+                auto enemy = enemies.find({row, col});
+                if (enemy != enemies.end()) cout << enemy->second->getSymbol();
+                else {
+                    cout << gridLayout[row][col];
+                }
             }   
         } cout << endl; 
     }   
@@ -79,9 +84,21 @@ void play() {
     };
 
     pair<int,int> playerPos = {9,1};
+
+    Fighter hero("Him",100,15);
+    
+    map<pair<int,int>, unique_ptr<Enemy>> enemies;
+    enemies[{8,7}] = make_unique<Enemy>("noob",30,5,'@');
+    enemies[{6,2}] = make_unique<Enemy>("noob",30,5,'@');
+    enemies[{5,12}] = make_unique<Enemy>("mid",30,5,'@');
+    enemies[{4,15}] = make_unique<Enemy>("mid",30,5,'@');
+    enemies[{2,5}] = make_unique<Enemy>("Boss",30,5,'@');
+
+
+
     
     while(playing) {
-        draw(gridLayout,playerPos);
+        draw(gridLayout, playerPos, enemies);
         cout << "Move (W/A/S/D) or press Q to Quit" << endl;
         string keyPressed;
         getline(cin, keyPressed);
