@@ -25,9 +25,14 @@ if user selects a different key it'll reprompt them to select (1-3).
 
 ## 2. Game 
 
-*Player class selection to be implemented later.
+Once user selects 1, they'll be taken to a player class selection menu, where they'll have a choice,
+Knight, Archer, or Ninja, each have their strengths and weaknesses, primarily the idea being that less health = more total damage and vice versa.
+Each class also has a different starting weapon, which will affect what weapons they'll be able to find and use from chests,
+and what potential power-ups they'll be able to use, e.g, (full idea to be finalised later).
 
-Once user selects 1, a grid will be printed, showing various things such as, the player (^), walls (#), enemies, treasure chests, empty cells, traps, and the exit.
+
+After the user selects their character a grid will be printed, showing various things such as, 
+the player (^), walls (#), enemies, treasure chests, empty cells, traps, and the exit.
 The aim is to evade the traps, and beat all the enemies before the player is finally able to escape the grid maze.
 
 
