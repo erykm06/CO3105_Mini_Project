@@ -234,3 +234,21 @@ void Healer::heal(Player& other) {
 string Healer::getPlayerType() const {
 	return "Healer";
 }
+
+// -------------------- Enemy class ----------------------
+
+Enemy::Enemy(const string& name, int maxHealth, int attackingPower, char symbol) : Fighter(name, maxHealth, attackingPower), symbol_(symbol) {
+
+	//Kept empty as fighter's and player's constructors already have the exceptions for if health and attacking power values aren't correct
+}
+
+Enemy::~Enemy() {	
+}
+
+string Enemy::getPlayerType() const {
+	return "Enemy";
+}
+
+char Enemy::getSymbol() const {
+	return symbol_;
+}
