@@ -29,6 +29,10 @@ void draw(const vector<string>& gridLayout, const pair<int,int>& playerPos) {
     }   
 }
 
+void move() {
+    
+}
+
 void play() {
     vector<string>gridLayout = {
         "##################.#",
