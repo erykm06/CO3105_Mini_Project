@@ -79,6 +79,12 @@ unique_ptr<Fighter> characterBuilder(const string& className, int health, int po
 
     unique_ptr<Fighter> character = make_unique<Fighter>(className, health, power);
     unique_ptr<Weapon> weapon = make_unique<Weapon>(weaponName, weaponDamage);
+
+    //Adds the initial weapon to the player's inventory and has them equip it just like in Part 1.
+    character->pickup(std::move(weapon));
+    character->use(weaponName);
+
+    return character;
 }
 
 unique_ptr<Fighter> chooseCharacter() {
