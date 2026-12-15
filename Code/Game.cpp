@@ -1,6 +1,7 @@
 #include <iostream>
 #include <vector>
 #include <memory>
+#include <utility>
 #include <cstdlib>
 #include <time.h>
 #include "GameEntities.h"
@@ -15,8 +16,18 @@ void pause() {
 }
 
 void play() {
-    cout << "S00N" << endl;
-    pause();
+    vector<string>gridLayout = {
+        "####################",
+        "#..................#",
+        "#..................#",
+        "#..................#",
+        "#..................#",
+        "#..................#",
+        "#..................#",
+        "#..................#",
+        "#..................#",
+        "####################"
+    };
 }
 
 void howToPlay() {
