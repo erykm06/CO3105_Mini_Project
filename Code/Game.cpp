@@ -14,6 +14,13 @@ using namespace std;
 
 const char playerSymbol = '^';
 
+/*Function that'll randomise the stats for everything to do with the game, so player stats, 
+weapon stats, how positions are laid on on the grid, etc.*/
+int randomNums(int low, int high) {
+    
+    return rand() % (high-low+1) + low;
+}
+
 void pause() {
 	cout << "Press enter to return." << endl;
 	string s;
@@ -88,11 +95,11 @@ void play() {
     Fighter hero("Him",100,15);
     
     map<pair<int,int>, unique_ptr<Enemy>> enemies;
-    enemies[{8,7}] = make_unique<Enemy>("noob",30,5,'@');
-    enemies[{6,2}] = make_unique<Enemy>("noob",30,5,'@');
-    enemies[{5,12}] = make_unique<Enemy>("mid",30,5,'@');
-    enemies[{4,15}] = make_unique<Enemy>("mid",30,5,'@');
-    enemies[{2,5}] = make_unique<Enemy>("Boss",30,5,'@');
+    enemies[{8,7}] = make_unique<Enemy>("noob",30,5,'N');
+    enemies[{6,2}] = make_unique<Enemy>("noob",30,5,'N');
+    enemies[{5,12}] = make_unique<Enemy>("mid",30,5,'M');
+    enemies[{4,15}] = make_unique<Enemy>("mid",30,5,'M');
+    enemies[{2,5}] = make_unique<Enemy>("Boss",30,5,'F');
 
 
 
