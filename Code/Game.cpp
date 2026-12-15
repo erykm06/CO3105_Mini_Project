@@ -21,8 +21,8 @@ void pause() {
 
 void draw(const vector<string>& gridLayout, const pair<int,int>& playerPos) {
     
-    for(int row=0; row<gridLayout.size();row++) {
-        for(int col=0; col<gridLayout[row].size();col++) {
+    for(int row=0; row<static_cast<int>(gridLayout.size()); row++) {
+        for(int col=0; col<static_cast<int>(gridLayout[row].size()); col++) {
             if(row == playerPos.first && col == playerPos.second) cout << playerSymbol;
             else {
                 cout << gridLayout[row][col];
