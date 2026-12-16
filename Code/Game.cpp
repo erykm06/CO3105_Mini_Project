@@ -27,8 +27,20 @@ int randomNums(int low, int high) {
     return rand() % (high-low+1) + low;
 }
 
-void pause() {
+void returnMsg() {
 	cout << "Press enter to return." << endl;
+	string s;
+	getline(cin, s);
+}
+
+void continueMsg() {
+	cout << "Press enter to continue." << endl;
+	string s;
+	getline(cin, s);
+}
+
+void exitMsg() {
+	cout << "Press enter to exit." << endl;
 	string s;
 	getline(cin, s);
 }
@@ -79,19 +91,19 @@ void playerMove(const vector<string>& gridLayout, pair<int,int>& playerPos, cons
     else if(keyPressed == "d") newCol++;
     else {
         cout << "Invalid Move." << endl;
-        pause();
+        returnMsg();
         return;
     }
 
     if(newRow < 0 || newRow >= static_cast<int>(gridLayout.size()) || newCol < 0 || newCol >= static_cast<int>(gridLayout[newRow].size())) {
         cout << "Can't go that way!" << endl;
-        pause();
+        returnMsg();
         return;
     }
 
     if(gridLayout[newRow][newCol] == '#') {
         cout << "You'd hit the wall... go back" << endl;
-        pause();
+        returnMsg();
         return;
     }
 
@@ -177,7 +189,7 @@ FightResult fightTurns(Fighter& mainChar, Enemy& enemyChar) {
 
             if(inventory.empty()) {
                 cout << "You have no items." << endl;
-                pause();
+                continueMsg();
                 continue;
             }
             cout << inventory << endl;
@@ -188,13 +200,13 @@ FightResult fightTurns(Fighter& mainChar, Enemy& enemyChar) {
             
             if(itemName == mainChar.getWeaponName()) {
                 cout << mainChar.getWeaponName()+" is already equipped!" << endl;
-                pause();
+                continueMsg();
                 continue;
             }
             
             if(!mainChar.use(itemName)) {
                 cout << "You don't have that item!" << endl;
-                pause();
+                continueMsg();
                 continue;
             }
 
@@ -202,7 +214,7 @@ FightResult fightTurns(Fighter& mainChar, Enemy& enemyChar) {
         }
         else {
             cout << "Invalid choice." << endl;
-            pause();
+            returnMsg();
             continue;
         }
 
@@ -211,7 +223,7 @@ FightResult fightTurns(Fighter& mainChar, Enemy& enemyChar) {
         if(!enemyChar.isDead()) {
             enemyChar.attack(mainChar);
             cout << enemyChar.getName()+" attacks back!" << endl;
-            pause();
+            continueMsg();
         }
     }
 
@@ -281,7 +293,7 @@ void play() {
             playerMove(gridLayout, playerPos, keyPressed);
             if(playerPos == exitPos) {
                 cout << "You won!" << endl;
-                pause();
+                exitMsg();
                 playing = false;
             }
             auto enemyFound = enemies.find(playerPos);
@@ -292,11 +304,11 @@ void play() {
                 if (result == FightResult::Won) {
                     cout << "You defeated the "+enemyFound->second->getName()+"!" << endl;
                     enemies.erase(enemyFound);
-                    pause();
+                    continueMsg();
                 }
                 else {
                     cout << "Game over!" << endl;
-                    pause();
+                    exitMsg();
                     playing = false;
                 }
             }
@@ -309,7 +321,7 @@ void play() {
                 mainCharacter->pickup(::move(chestFound->second));
                 chest.erase(chestFound);
                 cout << "You found a "+itemName+"!" << endl;
-                pause();
+                continueMsg();
             }
         }
     }
@@ -330,7 +342,7 @@ void menu() {
 		else if(choice == "2") running = false;
 		else {
 			cout << "Invalid Choice!" << endl;
-			pause();
+			returnMsg();
 		}
 	}
 }
