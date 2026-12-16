@@ -173,6 +173,11 @@ string Player::getWeaponName() const {
 	else return "none";
 }
 
+string Player::getArmourName() const {
+	if(armour_ != nullptr) return armour_->getName();
+	else return "none";
+}
+
 // ------------------- Fighter class ----------------------
 
 Fighter::Fighter(const string& name, int maxHealth, int attackingPower) : Player(name, maxHealth), attackingPower_(attackingPower) {

@@ -141,8 +141,9 @@ public:
 	// Add any member functions if needed
 	virtual string getPlayerType() const = 0;
 
-	//This will be only used for checking if player already has a certain weapon equipped for the game in Part 2
+	//These will be only used for checking if player already has a certain weapon / armour equipped for the game in Part 2
 	string getWeaponName() const;
+	string getArmourName() const;
 
 	bool isDead() const;						/*A check that is used in pickup, use, attack and heal, so I don't have to rewrite
 												if health <= 0 everytime in those sections*/
