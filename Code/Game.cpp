@@ -290,25 +290,18 @@ void play() {
 
 
 }
-
-void howToPlay() {
-    cout << "S00N" << endl;
-    pause();
-}
-
 void menu() {
 
 	bool running = true;
 	while(running) {
-		cout << "Part 2 Game" << endl << "\n" << "1 - Play Game" << endl << "2 - How to Play" << endl << "3 - Quit Game" << endl;
+		cout << "Part 2 Game" << endl << "\n" << "1 - Play Game" << endl << "2 - Quit Game" << endl;
 		cout << "\n" << "Enter your choice: ";
 		
 		string choice;
 		getline(cin, choice);
 
 		if(choice == "1") play();
-		else if(choice == "2") howToPlay();
-		else if(choice == "3") running = false;
+		else if(choice == "2") running = false;
 		else {
 			cout << "Invalid Choice!" << endl;
 			pause();
