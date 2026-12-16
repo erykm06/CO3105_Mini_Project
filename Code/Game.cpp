@@ -258,26 +258,30 @@ void play() {
     enemies[{5,1}] = make_unique<Enemy>("Minion",30,3,'M');
     enemies[{8,6}] = make_unique<Enemy>("Minion",45,7,'M');
     enemies[{8,15}] = make_unique<Enemy>("Minion",45,7,'M');
-    enemies[{1,3}] = make_unique<Enemy>("Small Brute",85,10,'b');
-    enemies[{5,3}] = make_unique<Enemy>("Small Brute",85,10,'b');
-    enemies[{6,10}] = make_unique<Enemy>("Small Brute",85,10,'b');
-    enemies[{6,16}] = make_unique<Enemy>("Small Brute",85,10,'b');
-    enemies[{1,13}] = make_unique<Enemy>("Large Brute",140,1,'B');
-    enemies[{4,18}] = make_unique<Enemy>("Large Brute",160,1,'B');
-    enemies[{1,17}] = make_unique<Enemy>("Final Boss",20,55,'F');
+    enemies[{1,3}] = make_unique<Enemy>("Small Brute",85,11,'b');
+    enemies[{5,3}] = make_unique<Enemy>("Small Brute",85,11,'b');
+    enemies[{6,10}] = make_unique<Enemy>("Small Brute",85,11,'b');
+    enemies[{6,16}] = make_unique<Enemy>("Small Brute",85,11,'b');
+    enemies[{1,13}] = make_unique<Enemy>("Large Brute",110,13,'B');
+    enemies[{4,18}] = make_unique<Enemy>("Large Brute",110,13,'B');
+    enemies[{1,17}] = make_unique<Enemy>("Final Boss",240,20,'F');
 
     //The positions of chests, that'll contain loot and or power-ups (later will be randomised)
     map<pair<int, int>, unique_ptr<Object>> chest;
-    chest[{1,1}] = make_unique<Food>("Apple",10);
-    chest[{2,2}] = make_unique<Weapon>("Dagger",30);
-    chest[{5,16}] = make_unique<Armour>("Spear",55);
-    chest[{7,16}] = make_unique<Armour>("Chainmail Armour",25);
+    chest[{7,3}] = make_unique<Food>("Apple",30);
+    chest[{3,3}] = make_unique<Weapon>("Dagger",18);
+    chest[{8,18}] = make_unique<Armour>("Spear",18);
+    chest[{1,1}] = make_unique<Armour>("Chainmail Vest",4);
+    chest[{5,16}] = make_unique<Food>("Noodle Soup",50);
+    chest[{3,18}] = make_unique<Weapon>("Katana",30);
+    chest[{1,13}] = make_unique<Armour>("Iron Plates",9);
+
 
 
     //The positions of hidden items, can be enemies or chests (later will be randomised)
     set<pair<int, int>> hiddenCells;
-    hiddenCells.insert({3,9});
-    hiddenCells.insert({8,7});
+    //hiddenCells.insert({7,3});
+    //hiddenCells.insert({8,7});
 
     //Main game loop
     while(playing) {
