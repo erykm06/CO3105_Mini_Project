@@ -11,6 +11,7 @@
 using namespace std;
 
 #define CLS "\033[2J\033[H"
+//Note to self: In linux test add cls to program to see whether it provides cleaner outputs
 
 const char playerSymbol = '^';
 
