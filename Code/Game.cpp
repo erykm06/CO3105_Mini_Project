@@ -24,7 +24,6 @@ enum class FightResult {Won, Lost};
 /*Function that'll randomise the stats for everything to do with the game, so player stats, 
 weapon stats, how positions are laid on on the grid, etc.*/
 int randomNums(int low, int high) {
-    
     return rand() % (high-low+1) + low;
 }
 
