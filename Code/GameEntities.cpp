@@ -130,6 +130,7 @@ string Player::print() const {
 	string armourName = "none";
 	if (armour_ != nullptr) armourName = armour_->getName();
 
+	//Health values need to be converted to strings when printing as they're integers by default so a compiler error shows up
 	return "Name: "+name_+"\n"+"Type: "+getPlayerType()+"\n"+"Health: "+std::to_string(health_)+"/"+std::to_string(maxHealth_)+
 	"\n"+"Armour in use: "+armourName;
 }
@@ -146,6 +147,7 @@ void Player::pickup(unique_ptr<Object> p) {
 	inventory_[itemName] = std::move(p);
 }
 
+//Finds the specific item in the inventory and once player uses it, it's removed from the inventory
 bool Player::use(const string& name, Player& player) {
 	if (isDead()) throw std::logic_error("Player is already dead!");
 
@@ -173,6 +175,7 @@ string Player::getWeaponName() const {
 	else return "none";
 }
 
+//return "none" is used because if it were to be empty, then it'd say that an empty weapon / piece of armour has been equipped
 string Player::getArmourName() const {
 	if(armour_ != nullptr) return armour_->getName();
 	else return "none";
@@ -201,10 +204,12 @@ void Fighter::attack(Player& other) {
 	int damage = attackingPower_;
 	if(weapon_ != nullptr) damage += weapon_->getValue();
 	if(other.armour_ != nullptr) damage -= other.armour_->getValue();
-	if(damage < 0) damage = 0;											//Stops strong armour actually healing the player when they're attacked.
+	//Stops strong armour actually healing the player when they're attacked.
+	if(damage < 0) damage = 0;											
 
 	other.health_ -= damage;
-	if(other.health_ < 0) other.health_ = 0;							//If damage received causes the player's health to go below zero, set it to 0 to pass test cases.
+	//If damage received causes the player's health to go below zero, set it to 0 to pass test cases.
+	if(other.health_ < 0) other.health_ = 0;							
 }
 
 string Fighter::getPlayerType() const {
@@ -238,6 +243,7 @@ void Healer::heal(Player& other) {
 	int healingAmount = healingPower_;
 	other.health_ += healingAmount;
 	
+	//If the heal caused the health to exceed the max health, then the health will be set to the max health
 	if(other.health_ > other.maxHealth_) other.health_ = other.maxHealth_;
 }
 
@@ -259,6 +265,7 @@ string Enemy::getPlayerType() const {
 	return "Enemy";
 }
 
+//Unlike with the player or chest, there are different symbols for enemies hence a separate member variable and function for returning it
 char Enemy::getSymbol() const {
 	return symbol_;
 }
