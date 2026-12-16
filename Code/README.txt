@@ -1,8 +1,6 @@
 # Overview of the game implementation for Part 2
 
-## Design changes since Week 10 Checkpoint submission
-
-## 1. Initial setup and Menu (Play, How to Play and Quit Game)
+## 1. Initial setup and Menu (Play and Quit Game)
 
 To run the game for part 2 of this project, write ./Game instead of ./main in the terminal as you would've done for part 1. The menu should show up and run.
 
@@ -24,9 +22,19 @@ the player (^), walls (#), enemies, treasure chests, empty cells, traps, and the
 The aim is to evade the traps, and beat all the enemies before the player is finally able to escape the grid maze.
 
 
+## Design comparison to Week 10 Checkpoint submission:
 
+- PvE template retained, where you control the player and fight the computer
+- Advance through stages, the map is one big stage but the player must advance through different types of enemies including
+the final boss in order to escape and win the game
+- There's a menu but it didn't add the how to play and controls as described below in the potential implementations section.
+- Power-ups not implemented specifically but there are multiple items added in order to assist the player in beating the game.
+- Also no timed duration to them as it is a turn based game, so it'd be rather a power-up for a no. turns 
 
 ##Further potential future implementations:
+
+-How to Play and control menus, not many controls in this game and are already printed once you're in the game, also how to play, this README already
+serves as that so didn't find a need to add these for the current state of the game.
 
 -Adding randomness to the game, such as classes having random ranges of stats, enemies and chests spawning on random cells,
 critical hits, chances of missing an attack, etc.
