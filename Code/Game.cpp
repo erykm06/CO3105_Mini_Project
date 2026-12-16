@@ -157,7 +157,15 @@ FightResult fightTurns(Fighter& mainChar, Enemy& enemyChar) {
             cout << inventory << endl;
             cout << "Which item do you want to use?" << endl;
             string itemName;
-            getline(cin, itemName);    
+            getline(cin, itemName);   
+            
+            if(!mainChar.use(itemName)) {
+                cout << "You don't have that item!" << endl;
+                pause();
+                continue;
+            }
+
+            cout << "You used "+itemName+"." << endl;
         }
 
 
