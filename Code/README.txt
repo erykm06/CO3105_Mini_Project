@@ -36,3 +36,21 @@ the player (^), walls (#), enemies, treasure chests, empty cells, traps, and the
 The aim is to evade the traps, and beat all the enemies before the player is finally able to escape the grid maze.
 
 
+
+
+##Further potential future implementations:
+
+-Adding randomness to the game, such as classes having random ranges of stats, enemies and chests spawning on random cells,
+critical hits, chances of missing an attack, etc.
+
+Wasn't added due to limited time remaining in the coursework, and there's a lot more complexity involved where for example
+new testing and balancing to see what ranges of stats are possible for the game to still be beatable / not too easy (damage can't be too high)
+
+Depending on the randomness, it could go as far as deciding how the entire grid should be laid out so checking that a wall and chest can't be placed on the same cell for example.
+
+-Changing the chest type from a map to a map of vectors in order to allow multiple items to be stored in chests.
+
+-Healer type, already implemented in part 1 so just a case of adding a physical one into the grid.
+Decided not to for this version of the game as the healer would likely make it too easy to prep against the final boss.
+
+-Enemy drops in addition to chests, again given the size of the game it wasn't so necessary to provide the player with even more items
