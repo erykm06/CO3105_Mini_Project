@@ -124,6 +124,7 @@ unique_ptr<Fighter> chooseCharacter() {
 
     //Menu for character selection after the player chooses to play the game
     cout << "------Choose Your Character------" << endl;
+    cout << "\n";
 
     for(int i=0; i<static_cast<int>(candidates.size()); i++) {
         cout << i+1 << "." << candidates[i]->getName() << endl;
@@ -154,6 +155,8 @@ unique_ptr<Fighter> chooseCharacter() {
 
 FightResult fightTurns(Fighter& mainChar, Enemy& enemyChar) {
 
+    cout << "You've stumbled upon the "<<enemyChar.getName()<<"!" << endl;
+    cout << "\n";
     while (!mainChar.isDead() && !enemyChar.isDead()) {
         cout << mainChar.getName()+"("+::to_string(mainChar.getHealth())+"/"+::to_string(mainChar.getMaxHealth())+")" << endl;
         cout << "vs" << endl;
@@ -242,14 +245,14 @@ void play() {
 
     //The enemy positions that'll be drawn on the grid (later to be randomised)
     map<pair<int,int>, unique_ptr<Enemy>> enemies;
-    enemies[{8,4}] = make_unique<Enemy>("Minion",40,3,'W');
-    enemies[{3,1}] = make_unique<Enemy>("Minion",45,4,'W');
-    enemies[{8,7}] = make_unique<Enemy>("Minion",50,6,'W');
-    enemies[{1,10}] = make_unique<Enemy>("Brute",85,10,'B');
-    enemies[{3,9}] = make_unique<Enemy>("Brute",120,15,'B');
-    enemies[{5,17}] = make_unique<Enemy>("Brute",140,1,'B');
-    enemies[{3,15}] = make_unique<Enemy>("Brute",160,1,'B');
-    enemies[{1,18}] = make_unique<Enemy>("Boss",20,55,'F');
+    enemies[{8,4}] = make_unique<Enemy>("Minion",40,3,'M');
+    enemies[{3,1}] = make_unique<Enemy>("Minion",45,4,'M');
+    enemies[{8,7}] = make_unique<Enemy>("Minion",50,6,'M');
+    enemies[{1,10}] = make_unique<Enemy>("Small Brute",85,10,'b');
+    enemies[{3,9}] = make_unique<Enemy>("Small Brute",120,15,'b');
+    enemies[{5,17}] = make_unique<Enemy>("Large Brute",140,1,'B');
+    enemies[{3,15}] = make_unique<Enemy>("Large Brute",160,1,'B');
+    enemies[{1,18}] = make_unique<Enemy>("Final Boss",20,55,'F');
 
     //The positions of chests, that'll contain loot and or power-ups (later will be randomised)
     map<pair<int, int>, unique_ptr<Object>> chest;
@@ -318,7 +321,7 @@ void menu() {
 	bool running = true;
 	while(running) {
 		cout << "Part 2 Game" << endl << "\n" << "1 - Play Game" << endl << "2 - Quit Game" << endl;
-		cout << "\n" << "Enter your choice: ";
+		cout << "\n" << "Enter your choice (1 to Play, 2 to Quit): ";
 		
 		string choice;
 		getline(cin, choice);
