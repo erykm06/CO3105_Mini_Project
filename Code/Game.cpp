@@ -34,7 +34,8 @@ void pause() {
 	getline(cin, s);
 }
 
-void draw(const vector<string>& gridLayout, const pair<int,int>& playerPos, const map<pair<int,int>, unique_ptr<Enemy>>& enemies, const set<pair<int, int>>& hiddenCells) {
+void draw(const vector<string>& gridLayout, const pair<int,int>& playerPos, const map<pair<int,int>, unique_ptr<Enemy>>& enemies, 
+    const set<pair<int, int>>& hiddenCells, const map<pair<int, int>, unique_ptr<Object>>& chest) {
     
     for(int row=0; row<static_cast<int>(gridLayout.size()); row++) {
         for(int col=0; col<static_cast<int>(gridLayout[row].size()); col++) {
@@ -49,9 +50,19 @@ void draw(const vector<string>& gridLayout, const pair<int,int>& playerPos, cons
                         cout << enemy->second->getSymbol();
                     }
                 }
-                else {
-                    cout << gridLayout[row][col];
+                auto chests = chest.find({row, col});
+                if (chests != chest.end()) {
+                    if(hiddenCells.count({row, col}) > 0) {
+                        cout << hiddenSymbol;
+                    }
+                    else {
+                        cout << chestSymbol;
+                    }
                 }
+                else {
+                    cout << gridLayout[row, col];
+                }
+                
             }   
         } cout << endl; 
     }   
@@ -107,8 +118,8 @@ unique_ptr<Fighter> chooseCharacter() {
 
     //Making 3 different initial character classes for the user to choose from, each having their own strengths and weaknesses.
     candidates.push_back(characterBuilder("Knight",75,15,"Rusty Sword",8));
-    candidates.push_back(characterBuilder("Archer",55,11,"Bow",16));
-    candidates.push_back(characterBuilder("Ninja",40,8,"Shurikens",22));
+    candidates.push_back(characterBuilder("Archer",55,11,"Damaged Bow",16));
+    candidates.push_back(characterBuilder("Ninja",40,8,"Blunt Shurikens",22));
 
     //Menu for character selection after the player chooses to play the game
     cout << "------Choose Your Character------" << endl;
@@ -222,9 +233,9 @@ void play() {
 
     //The enemy positions that'll be drawn on the grid (later to be randomised)
     map<pair<int,int>, unique_ptr<Enemy>> enemies;
-    enemies[{8,4}] = make_unique<Enemy>("Weakling",40,3,'W');
-    enemies[{3,1}] = make_unique<Enemy>("Weakling",45,4,'W');
-    enemies[{8,7}] = make_unique<Enemy>("Weakling",50,6,'W');
+    enemies[{8,4}] = make_unique<Enemy>("Minion",40,3,'W');
+    enemies[{3,1}] = make_unique<Enemy>("Minion",45,4,'W');
+    enemies[{8,7}] = make_unique<Enemy>("Minion",50,6,'W');
     enemies[{1,10}] = make_unique<Enemy>("Brute",85,10,'B');
     enemies[{3,9}] = make_unique<Enemy>("Brute",120,15,'B');
     enemies[{5,17}] = make_unique<Enemy>("Brute",140,15,'B');
@@ -234,8 +245,8 @@ void play() {
     //The positions of chests, that'll contain loot and or power-ups (later will be randomised)
     map<pair<int, int>, unique_ptr<Object>> chest;
     chest[{1,1}] = make_unique<Food>("Apple",10);
-    chest[{2,2}] = make_unique<Weapon>("",);
-    chest[{5,16}] = make_unique<Armour>("",);
+    chest[{2,2}] = make_unique<Weapon>("Dagger",30);
+    chest[{5,16}] = make_unique<Armour>("Chainmail suit",25);
 
 
     //The positions of hidden items, can be enemies or chests (later will be randomised)
@@ -245,7 +256,7 @@ void play() {
 
     
     while(playing) {
-        draw(gridLayout, playerPos, enemies, hiddenCells);
+        draw(gridLayout, playerPos, enemies, hiddenCells, chest);
         cout << "Move (W/A/S/D) or press Q to Quit" << endl;
         string keyPressed;
         getline(cin, keyPressed);
