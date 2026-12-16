@@ -14,6 +14,8 @@ using namespace std;
 
 const char playerSymbol = '^';
 
+enum class FightResult {Won, Lost};
+
 /*Function that'll randomise the stats for everything to do with the game, so player stats, 
 weapon stats, how positions are laid on on the grid, etc.*/
 int randomNums(int low, int high) {
@@ -124,6 +126,16 @@ unique_ptr<Fighter> chooseCharacter() {
         }
     }
     return std::move(candidates[stoi(choice)-1]);
+}
+
+FightResult fightTurns(Fighter& mainChar, Enemy& enemyChar) {
+
+    while (!mainChar.isDead() && !enemyChar.isDead()) {
+        cout << mainChar.getName()+"("+::to_string(mainChar.getHealth())+"/"+::to_string(mainChar.getMaxHealth())+")" << endl;
+        cout << "vs" << endl;
+        cout << enemyChar.getName()+"("+::to_string(enemyChar.getHealth())+"/"+::to_string(enemyChar.getMaxHealth())+")" << endl;
+
+    }
 }
 
 void play() {
