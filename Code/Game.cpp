@@ -60,7 +60,7 @@ void draw(const vector<string>& gridLayout, const pair<int,int>& playerPos, cons
                     }
                 }
                 else {
-                    cout << gridLayout[row, col];
+                    cout << gridLayout[row][col];
                 }
                 
             }   
