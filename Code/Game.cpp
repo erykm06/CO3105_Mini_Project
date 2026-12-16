@@ -1,6 +1,7 @@
 #include <iostream>
 #include <vector>
 #include <map>
+#include <set>
 #include <memory>
 #include <utility>
 #include <algorithm>
@@ -13,7 +14,10 @@ using namespace std;
 #define CLS "\033[2J\033[H"
 //Note to self: In linux test add cls to program to see whether it provides cleaner outputs
 
+//Symbols for the player and hidden loot / hidden enemies that'll be visible on the playable grid.
 const char playerSymbol = '^';
+const char hiddenSymbol = '?';
+const char chestSymbol = 'C';
 
 enum class FightResult {Won, Lost};
 
@@ -30,14 +34,21 @@ void pause() {
 	getline(cin, s);
 }
 
-void draw(const vector<string>& gridLayout, const pair<int,int>& playerPos, const map<pair<int,int>, unique_ptr<Enemy>>& enemies) {
+void draw(const vector<string>& gridLayout, const pair<int,int>& playerPos, const map<pair<int,int>, unique_ptr<Enemy>>& enemies, const set<pair<int, int>>& hiddenCells) {
     
     for(int row=0; row<static_cast<int>(gridLayout.size()); row++) {
         for(int col=0; col<static_cast<int>(gridLayout[row].size()); col++) {
             if(row == playerPos.first && col == playerPos.second) cout << playerSymbol;
             else {
                 auto enemy = enemies.find({row, col});
-                if (enemy != enemies.end()) cout << enemy->second->getSymbol();
+                if (enemy != enemies.end()) {
+                    if(hiddenCells.count({row, col}) > 0) {
+                        cout << hiddenSymbol;
+                    }
+                    else {
+                        cout << enemy->second->getSymbol();
+                    }
+                }
                 else {
                     cout << gridLayout[row][col];
                 }
@@ -206,9 +217,10 @@ void play() {
         "#.##################"
     };
 
+    //The initial player position that'll be drawn on the grid
     pair<int,int> playerPos = {9,1};
 
-    
+    //The enemy positions that'll be drawn on the grid (later to be randomised)
     map<pair<int,int>, unique_ptr<Enemy>> enemies;
     enemies[{8,4}] = make_unique<Enemy>("Weakling",40,3,'W');
     enemies[{3,1}] = make_unique<Enemy>("Weakling",45,4,'W');
@@ -216,13 +228,24 @@ void play() {
     enemies[{1,10}] = make_unique<Enemy>("Brute",85,10,'B');
     enemies[{3,9}] = make_unique<Enemy>("Brute",120,15,'B');
     enemies[{5,17}] = make_unique<Enemy>("Brute",140,15,'B');
-    enemies[{1,18}] = make_unique<Enemy>("Boss",200,55,'F');
+    enemies[{3,15}] = make_unique<Enemy>("Brute",160,18,'B');
+    enemies[{1,18}] = make_unique<Enemy>("Boss",240,55,'F');
+
+    //The positions of chests, that'll contain loot and or power-ups (later will be randomised)
+    map<pair<int, int>, unique_ptr<Object>> chest;
+    chest[{1,1}] = make_unique<Food>("Apple",10);
+    chest[{2,2}] = make_unique<Weapon>("",);
+    chest[{5,16}] = make_unique<Armour>("",);
 
 
+    //The positions of hidden items, can be enemies or chests (later will be randomised)
+    set<pair<int, int>> hiddenCells;
+    hiddenCells.insert({3,9});
+    hiddenCells.insert({8,7});
 
     
     while(playing) {
-        draw(gridLayout, playerPos, enemies);
+        draw(gridLayout, playerPos, enemies, hiddenCells);
         cout << "Move (W/A/S/D) or press Q to Quit" << endl;
         string keyPressed;
         getline(cin, keyPressed);
