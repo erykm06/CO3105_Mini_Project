@@ -178,6 +178,11 @@ FightResult fightTurns(Fighter& mainChar, Enemy& enemyChar) {
                 pause();
                 continue;
             }
+        else {
+            cout << "Invalid choice." << endl;
+            pause();
+            continue;
+        }
             cout << inventory << endl;
             cout << "\n";
             cout << "Which item do you want to use?" << endl;
@@ -200,7 +205,7 @@ FightResult fightTurns(Fighter& mainChar, Enemy& enemyChar) {
         }
 
 
-        //It's the enemy's turn to attacker after the player had their move
+        //It's the enemy's turn to attack after the player had their move
         if(!enemyChar.isDead()) {
             enemyChar.attack(mainChar);
             cout << enemyChar.getName()+" attacks back!" << endl;
