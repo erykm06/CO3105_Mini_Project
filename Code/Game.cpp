@@ -67,7 +67,7 @@ void playerMove(const vector<string>& gridLayout, pair<int,int>& playerPos, cons
     }
 
     if(gridLayout[newRow][newCol] == '#') {
-        cout << "You'd hit the wall..." << endl;
+        cout << "You'd hit the wall... go back" << endl;
         pause();
         return;
     }
@@ -155,6 +155,7 @@ FightResult fightTurns(Fighter& mainChar, Enemy& enemyChar) {
                 continue;
             }
             cout << inventory << endl;
+            cout << "\n";
             cout << "Which item do you want to use?" << endl;
             string itemName;
             getline(cin, itemName);
@@ -194,14 +195,14 @@ void play() {
 
     vector<string>gridLayout = {
         "##################.#",
-        "#..................#",
-        "#..................#",
-        "#..................#",
-        "#..................#",
-        "#..................#",
-        "#..................#",
-        "#..................#",
-        "#..................#",
+        "#.##...##......##..#",
+        "#..###..#####.###.##",
+        "#.#................#",
+        "#.#######...#.######",
+        "#..............#...#",
+        "#...#####..#####...#",
+        "#.....#.#.......#..#",
+        "#...........##.....#",
         "#.##################"
     };
 
@@ -213,7 +214,7 @@ void play() {
     enemies[{6,2}] = make_unique<Enemy>("noob",30,5,'N');
     enemies[{5,12}] = make_unique<Enemy>("mid",30,5,'M');
     enemies[{4,15}] = make_unique<Enemy>("mid",30,5,'M');
-    enemies[{2,5}] = make_unique<Enemy>("Boss",30,5,'F');
+    enemies[{1,18}] = make_unique<Enemy>("Boss",30,5,'F');
 
 
 
