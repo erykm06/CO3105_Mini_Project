@@ -124,9 +124,9 @@ unique_ptr<Fighter> chooseCharacter() {
     vector<unique_ptr<Fighter>> candidates;
 
     //Making 3 different initial character classes for the user to choose from, each having their own strengths and weaknesses.
-    candidates.push_back(characterBuilder("Knight",110,14,"Rusty Sword",8));
-    candidates.push_back(characterBuilder("Archer",85,17,"Damaged Bow",10));
-    candidates.push_back(characterBuilder("Ninja",60,22,"Blunt Shurikens",13));
+    candidates.push_back(characterBuilder("Knight",75,15,"Rusty Sword",8));
+    candidates.push_back(characterBuilder("Archer",55,11,"Damaged Bow",16));
+    candidates.push_back(characterBuilder("Ninja",40,8,"Blunt Shurikens",22));
 
     //Menu for character selection after the player chooses to play the game
     cout << "------Choose Your Character------" << endl;
@@ -231,15 +231,15 @@ void play() {
     unique_ptr<Fighter> mainCharacter = chooseCharacter();
 
     vector<string>gridLayout = {
-        "#################.##",
+        "##################.#",
+        "#.##...##......##..#",
+        "#..###..#####.###.##",
+        "#.#................#",
+        "#.#######...#.######",
         "#..............#...#",
-        "#####..#####..##..##",
-        "##.......###.....#.#",
-        "#..###....##....##.#",
-        "#.#....#...#...#...#",
-        "#..##..##..#.......#",
-        "#...######...#######",
-        "#..........#.......#",
+        "#...#####..#####...#",
+        "#.....#.#.......#..#",
+        "#...........##.....#",
         "#.##################"
     };
 
@@ -247,23 +247,24 @@ void play() {
     pair<int,int> playerPos = {9,1};
 
     //Exit position, where if player crosses that they win, won't change
-    pair<int, int> exitPos = {0,17};
+    pair<int, int> exitPos = {0,18};
 
     //The enemy positions that'll be drawn on the grid (later to be randomised)
     map<pair<int,int>, unique_ptr<Enemy>> enemies;
-    enemies[{8,4}] = make_unique<Enemy>("Minion",95,6,'M');
-    enemies[{3,1}] = make_unique<Enemy>("Minion",95,6,'M');
-    enemies[{8,7}] = make_unique<Enemy>("Minion",95,6,'M');
-    enemies[{1,10}] = make_unique<Enemy>("Small Brute",140,15,'b');
-    enemies[{3,9}] = make_unique<Enemy>("Small Brute",140,15,'b');
-    enemies[{3,4}] = make_unique<Enemy>("Small Brute",140,15,'b');
-    enemies[{5,17}] = make_unique<Enemy>("Large Brute",210,30,'B');
-    enemies[{3,15}] = make_unique<Enemy>("Large Brute",210,30,'B');
-    enemies[{1,18}] = make_unique<Enemy>("Final Boss",350,55,'F');
+    enemies[{8,4}] = make_unique<Enemy>("Minion",40,3,'M');
+    enemies[{3,1}] = make_unique<Enemy>("Minion",45,4,'M');
+    enemies[{8,7}] = make_unique<Enemy>("Minion",50,6,'M');
+    enemies[{1,10}] = make_unique<Enemy>("Small Brute",85,10,'b');
+    enemies[{3,9}] = make_unique<Enemy>("Small Brute",120,15,'b');
+    enemies[{5,17}] = make_unique<Enemy>("Large Brute",140,1,'B');
+    enemies[{3,15}] = make_unique<Enemy>("Large Brute",160,1,'B');
+    enemies[{1,18}] = make_unique<Enemy>("Final Boss",20,55,'F');
 
-    //Positions of chests that can hold multiple items at once, using a map of vectors
-    map<pair<int, int>, vector<unique_ptr<Object>>> chest;
-    chest[{1,1}].push_back(make_unique<Food>());
+    //The positions of chests, that'll contain loot and or power-ups (later will be randomised)
+    map<pair<int, int>, unique_ptr<Object>> chest;
+    chest[{1,1}] = make_unique<Food>("Apple",10);
+    chest[{2,2}] = make_unique<Weapon>("Dagger",30);
+    chest[{5,16}] = make_unique<Armour>("Chainmail suit",25);
 
 
     //The positions of hidden items, can be enemies or chests (later will be randomised)
