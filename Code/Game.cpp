@@ -6,8 +6,6 @@
 #include <utility>
 #include <algorithm>
 #include <cctype>
-#include <cstdlib>
-#include <time.h>
 #include "GameEntities.h"
 using namespace std;
 
@@ -73,7 +71,7 @@ void draw(const vector<string>& gridLayout, const pair<int,int>& playerPos, cons
         }
         cout << endl;
     }
-    }
+}
 
 void playerMove(const vector<string>& gridLayout, pair<int,int>& playerPos, const string& keyPressed) {
     int newRow = playerPos.first;
@@ -327,7 +325,7 @@ void menu() {
 
 	bool running = true;
 	while(running) {
-		cout << "Part 2 Game" << endl << "\n" << "1 - Play Game" << endl << "2 - Quit Game" << endl;
+		cout << "Dungeon Escape" << endl << "\n" << "1 - Play Game" << endl << "2 - Quit Game" << endl;
 		cout << "\n" << "Enter your choice (1 to Play, 2 to Quit): ";
 		
 		string choice;
@@ -343,8 +341,5 @@ void menu() {
 }
 
 int main() {
-
-	srand(time(0));
 	menu();
-
 }
