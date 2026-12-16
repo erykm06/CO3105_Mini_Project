@@ -142,13 +142,30 @@ FightResult fightTurns(Fighter& mainChar, Enemy& enemyChar) {
         string choice;
         getline(cin, choice);
 
-        mainChar.attack(enemyChar);
-        cout << mainChar.getName()+" attacks "+enemyChar.getName()+"!" << endl;
+        if(choice == "1") {
+            mainChar.attack(enemyChar);
+            cout << mainChar.getName()+" attacks "+enemyChar.getName()+"!" << endl;
+        }
+        else if(choice == "2") {
+            string inventory = mainChar.getInventory();
+
+            if(inventory.empty()) {
+                cout << "You have no items." << endl;
+                pause();
+                continue;
+            }
+            cout << inventory << endl;
+            cout << "Which item do you want to use?" << endl;
+            string itemName;
+            getline(cin, itemName);    
+        }
+
 
         //It's the enemy's turn to attacker after the player had their move
         if(!enemyChar.isDead()) {
             enemyChar.attack(mainChar);
             cout << enemyChar.getName()+" attacks back!" << endl;
+            pause();
         }
     }
 
