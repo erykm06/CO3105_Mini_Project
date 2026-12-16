@@ -122,9 +122,9 @@ unique_ptr<Fighter> chooseCharacter() {
     vector<unique_ptr<Fighter>> candidates;
 
     //Making 3 different initial character classes for the user to choose from, each having their own strengths and weaknesses.
-    candidates.push_back(characterBuilder("Knight",75,15,"Rusty Sword",8));
-    candidates.push_back(characterBuilder("Archer",55,11,"Damaged Bow",16));
-    candidates.push_back(characterBuilder("Ninja",40,8,"Blunt Shurikens",22));
+    candidates.push_back(characterBuilder("Knight",145,7,"Rusty Sword",6));
+    candidates.push_back(characterBuilder("Archer",90,10,"Damaged Bow",8));
+    candidates.push_back(characterBuilder("Ninja",45,22,"Blunt Shurikens",13));
 
     //Menu for character selection after the player chooses to play the game
     cout << "------Choose Your Character------" << endl;
@@ -255,14 +255,16 @@ void play() {
 
     //The enemy positions that'll be drawn on the grid (later to be randomised)
     map<pair<int,int>, unique_ptr<Enemy>> enemies;
-    enemies[{8,4}] = make_unique<Enemy>("Minion",40,3,'M');
-    enemies[{3,1}] = make_unique<Enemy>("Minion",45,4,'M');
-    enemies[{8,7}] = make_unique<Enemy>("Minion",50,6,'M');
-    enemies[{1,10}] = make_unique<Enemy>("Small Brute",85,10,'b');
-    enemies[{3,9}] = make_unique<Enemy>("Small Brute",120,15,'b');
-    enemies[{5,17}] = make_unique<Enemy>("Large Brute",140,1,'B');
-    enemies[{3,15}] = make_unique<Enemy>("Large Brute",160,1,'B');
-    enemies[{1,18}] = make_unique<Enemy>("Final Boss",20,55,'F');
+    enemies[{5,1}] = make_unique<Enemy>("Minion",30,3,'M');
+    enemies[{8,6}] = make_unique<Enemy>("Minion",45,7,'M');
+    enemies[{8,15}] = make_unique<Enemy>("Minion",45,7,'M');
+    enemies[{1,3}] = make_unique<Enemy>("Small Brute",85,10,'b');
+    enemies[{5,3}] = make_unique<Enemy>("Small Brute",85,10,'b');
+    enemies[{6,10}] = make_unique<Enemy>("Small Brute",85,10,'b');
+    enemies[{6,16}] = make_unique<Enemy>("Small Brute",85,10,'b');
+    enemies[{1,13}] = make_unique<Enemy>("Large Brute",140,1,'B');
+    enemies[{4,18}] = make_unique<Enemy>("Large Brute",160,1,'B');
+    enemies[{1,17}] = make_unique<Enemy>("Final Boss",20,55,'F');
 
     //The positions of chests, that'll contain loot and or power-ups (later will be randomised)
     map<pair<int, int>, unique_ptr<Object>> chest;
