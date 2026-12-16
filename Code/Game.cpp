@@ -195,6 +195,12 @@ FightResult fightTurns(Fighter& mainChar, Enemy& enemyChar) {
                 continueMsg();
                 continue;
             }
+
+            if(itemName == mainChar.getArmourName()) {
+                cout << mainChar.getArmourName()+" is already equipped!" << endl;
+                continueMsg();
+                continue;
+            }
             
             if(!mainChar.use(itemName)) {
                 cout << "You don't have that item!" << endl;
@@ -245,7 +251,7 @@ void play() {
     pair<int,int> playerPos = {9,1};
 
     //Exit position, where if player crosses that they win, won't change
-    pair<int, int> exitPos = {0,18};
+    pair<int, int> exitPos = {0,17};
 
     //The enemy positions that'll be drawn on the grid (later to be randomised)
     map<pair<int,int>, unique_ptr<Enemy>> enemies;
