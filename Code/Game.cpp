@@ -271,6 +271,7 @@ void play() {
             playerMove(gridLayout, playerPos, keyPressed);
 
             auto enemyFound = enemies.find(playerPos);
+            //If an enemy is found, there's a fight between the player and enemy, and either player wins or loses the fight
             if(enemyFound != enemies.end()) {
                 FightResult result = fightTurns(*mainCharacter, *enemyFound->second);
 
@@ -284,6 +285,17 @@ void play() {
                     pause();
                     playing = false;
                 }
+            }
+
+            auto chestFound = chest.find(playerPos);
+            /*If a chest is found, the name of the item will be retrieved, and the player will pick the item up, 
+            and the chest symbol / hidden symbol will be removed from the grid*/
+            if(chestFound != chest.end()) {
+                string itemName = chestFound->second->getName();
+                mainCharacter->pickup(::move(chestFound->second));
+                chest.erase(chestFound);
+                cout << "You found a "+itemName+"!";
+                pause();
             }
         }
     }
