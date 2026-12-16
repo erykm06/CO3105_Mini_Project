@@ -233,6 +233,9 @@ void play() {
     //The initial player position that'll be drawn on the grid
     pair<int,int> playerPos = {9,1};
 
+    //Exit position, where if player crosses that they win, won't change
+    pair<int, int> exitPos = {0,18};
+
     //The enemy positions that'll be drawn on the grid (later to be randomised)
     map<pair<int,int>, unique_ptr<Enemy>> enemies;
     enemies[{8,4}] = make_unique<Enemy>("Minion",40,3,'W');
@@ -240,9 +243,9 @@ void play() {
     enemies[{8,7}] = make_unique<Enemy>("Minion",50,6,'W');
     enemies[{1,10}] = make_unique<Enemy>("Brute",85,10,'B');
     enemies[{3,9}] = make_unique<Enemy>("Brute",120,15,'B');
-    enemies[{5,17}] = make_unique<Enemy>("Brute",140,15,'B');
-    enemies[{3,15}] = make_unique<Enemy>("Brute",160,18,'B');
-    enemies[{1,18}] = make_unique<Enemy>("Boss",240,55,'F');
+    enemies[{5,17}] = make_unique<Enemy>("Brute",140,1,'B');
+    enemies[{3,15}] = make_unique<Enemy>("Brute",160,1,'B');
+    enemies[{1,18}] = make_unique<Enemy>("Boss",20,55,'F');
 
     //The positions of chests, that'll contain loot and or power-ups (later will be randomised)
     map<pair<int, int>, unique_ptr<Object>> chest;
@@ -256,7 +259,7 @@ void play() {
     hiddenCells.insert({3,9});
     hiddenCells.insert({8,7});
 
-    
+    //Main game loop
     while(playing) {
         draw(gridLayout, playerPos, enemies, hiddenCells, chest);
         cout << "Move (W/A/S/D) or press Q to Quit" << endl;
@@ -269,7 +272,11 @@ void play() {
         else {
             //So while the user hasn't quit the game the things below will be what happens during the playthrough.
             playerMove(gridLayout, playerPos, keyPressed);
-
+            if(playerPos == exitPos) {
+                cout << "You won!" << endl;
+                pause();
+                playing = false;
+            }
             auto enemyFound = enemies.find(playerPos);
             //If an enemy is found, there's a fight between the player and enemy, and either player wins or loses the fight
             if(enemyFound != enemies.end()) {
@@ -294,7 +301,7 @@ void play() {
                 string itemName = chestFound->second->getName();
                 mainCharacter->pickup(::move(chestFound->second));
                 chest.erase(chestFound);
-                cout << "You found a "+itemName+"!";
+                cout << "You found a "+itemName+"!" << endl;
                 pause();
             }
         }
