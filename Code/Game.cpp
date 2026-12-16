@@ -210,11 +210,13 @@ void play() {
 
     
     map<pair<int,int>, unique_ptr<Enemy>> enemies;
-    enemies[{8,7}] = make_unique<Enemy>("noob",30,5,'N');
-    enemies[{6,2}] = make_unique<Enemy>("noob",30,5,'N');
-    enemies[{5,12}] = make_unique<Enemy>("mid",30,5,'M');
-    enemies[{4,15}] = make_unique<Enemy>("mid",30,5,'M');
-    enemies[{1,18}] = make_unique<Enemy>("Boss",30,5,'F');
+    enemies[{8,4}] = make_unique<Enemy>("Weakling",40,3,'W');
+    enemies[{3,1}] = make_unique<Enemy>("Weakling",45,4,'W');
+    enemies[{8,7}] = make_unique<Enemy>("Weakling",50,6,'W');
+    enemies[{1,10}] = make_unique<Enemy>("Brute",85,10,'B');
+    enemies[{3,9}] = make_unique<Enemy>("Brute",120,15,'B');
+    enemies[{5,17}] = make_unique<Enemy>("Brute",140,15,'B');
+    enemies[{1,18}] = make_unique<Enemy>("Boss",200,55,'F');
 
 
 
