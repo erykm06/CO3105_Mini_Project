@@ -136,7 +136,12 @@ FightResult fightTurns(Fighter& mainChar, Enemy& enemyChar) {
         cout << "vs" << endl;
         cout << enemyChar.getName()+"("+::to_string(enemyChar.getHealth())+"/"+::to_string(enemyChar.getMaxHealth())+")" << endl;
 
-        pause();
+        //User gets a selection of what to do per turn in combat rather than just automatically exchanging attacks with the enemy
+        cout << "1. Attack" << endl;
+        cout << "2. Use item / power-up" << endl;
+        string choice;
+        getline(cin, choice);
+
         mainChar.attack(enemyChar);
         cout << mainChar.getName()+" attacks "+enemyChar.getName()+"!" << endl;
 
