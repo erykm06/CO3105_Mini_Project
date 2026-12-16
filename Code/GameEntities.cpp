@@ -168,6 +168,12 @@ bool Player::isDead() const {
 	return health_ <= 0;
 }
 
+//Again as highlighted in the header file, only will be used for Part 2
+string Player::getWeaponName() const {
+	if(weapon_ != nullptr) return weapon_->getName();
+	else return "none";
+}
+
 // ------------------- Fighter class ----------------------
 
 Fighter::Fighter(const string& name, int maxHealth, int attackingPower) : Player(name, maxHealth), attackingPower_(attackingPower) {
