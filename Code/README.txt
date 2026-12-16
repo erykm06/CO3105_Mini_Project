@@ -53,4 +53,4 @@ Depending on the randomness, it could go as far as deciding how the entire grid 
 -Healer type, already implemented in part 1 so just a case of adding a physical one into the grid.
 Decided not to for this version of the game as the healer would likely make it too easy to prep against the final boss.
 
--Enemy drops in addition to chests, again given the size of the game it wasn't so necessary to provide the player with even more items
+-Enemy drops in addition to chests, again given the size of the game it wasn't so necessary to provide the player with even more items.
