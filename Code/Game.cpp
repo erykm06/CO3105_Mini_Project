@@ -147,7 +147,7 @@ unique_ptr<Fighter> chooseCharacter() {
         cout << "\n";
     }
     cout << "\n";
-    cout << "FYI: The damage the character you choose will deal is the Attacking Power + Weapon Value" << endl;
+    cout << "FYI: The total damage the character you choose will deal is the Attacking Power + Weapon Value" << endl;
     cout << "i.e., 8 + 22 = 30 total for Ninja" << endl;
     cout << "\n";
     
