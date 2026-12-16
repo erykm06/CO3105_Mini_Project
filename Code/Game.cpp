@@ -178,11 +178,6 @@ FightResult fightTurns(Fighter& mainChar, Enemy& enemyChar) {
                 pause();
                 continue;
             }
-        else {
-            cout << "Invalid choice." << endl;
-            pause();
-            continue;
-        }
             cout << inventory << endl;
             cout << "\n";
             cout << "Which item do you want to use?" << endl;
@@ -202,6 +197,11 @@ FightResult fightTurns(Fighter& mainChar, Enemy& enemyChar) {
             }
 
             cout << "You used "+itemName+"." << endl;
+        }
+        else {
+            cout << "Invalid choice." << endl;
+            pause();
+            continue;
         }
 
 
