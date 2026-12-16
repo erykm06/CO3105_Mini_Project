@@ -98,12 +98,9 @@ void playerMove(const vector<string>& gridLayout, pair<int,int>& playerPos, cons
         returnMsg();
         return;
     }
-
     playerPos.first = newRow;
     playerPos.second = newCol;
-
 }
-
 
 unique_ptr<Fighter> characterBuilder(const string& className, int health, int power, const string& weaponName, int weaponDamage) {
 
@@ -216,7 +213,6 @@ FightResult fightTurns(Fighter& mainChar, Enemy& enemyChar) {
             continue;
         }
 
-
         //It's the enemy's turn to attack after the player had their move
         if(!enemyChar.isDead()) {
             enemyChar.attack(mainChar);
@@ -253,7 +249,7 @@ void play() {
     //Exit position, where if player crosses that they win, won't change
     pair<int, int> exitPos = {0,17};
 
-    //The enemy positions that'll be drawn on the grid (later to be randomised)
+    //The enemy positions that'll be drawn on the grid
     map<pair<int,int>, unique_ptr<Enemy>> enemies;
     enemies[{5,1}] = make_unique<Enemy>("Minion",30,3,'M');
     enemies[{8,6}] = make_unique<Enemy>("Minion",45,7,'M');
@@ -266,7 +262,7 @@ void play() {
     enemies[{4,18}] = make_unique<Enemy>("Large Brute",110,13,'B');
     enemies[{1,17}] = make_unique<Enemy>("Final Boss",240,20,'F');
 
-    //The positions of chests, that'll contain loot and or power-ups (later will be randomised)
+    //The positions of chests, that'll contain loot
     map<pair<int, int>, unique_ptr<Object>> chest;
     chest[{7,3}] = make_unique<Food>("Apple",30);
     chest[{3,3}] = make_unique<Weapon>("Dagger",18);
@@ -277,10 +273,7 @@ void play() {
     chest[{3,18}] = make_unique<Weapon>("Katana",30);
     chest[{1,14}] = make_unique<Armour>("Iron Plates",9);
 
-
-
-
-    //The positions of hidden items, can be enemies or chests (later will be randomised)
+    //The positions of hidden items, can be enemies or chests
     set<pair<int, int>> hiddenCells;
     //hiddenCells.insert({7,3});
     //hiddenCells.insert({8,7});
