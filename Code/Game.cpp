@@ -50,23 +50,25 @@ void draw(const vector<string>& gridLayout, const pair<int,int>& playerPos, cons
                         cout << enemy->second->getSymbol();
                     }
                 }
-                auto chests = chest.find({row, col});
-                if (chests != chest.end()) {
-                    if(hiddenCells.count({row, col}) > 0) {
-                        cout << hiddenSymbol;
+                else {
+                    auto chests = chest.find({row, col});
+                    if (chests != chest.end()) {
+                        if(hiddenCells.count({row, col}) > 0) {
+                            cout << hiddenSymbol;
+                        }
+                        else {
+                            cout << chestSymbol;
+                        }
                     }
                     else {
-                        cout << chestSymbol;
+                        cout << gridLayout[row][col];
                     }
-                }
-                else {
-                    cout << gridLayout[row][col];
-                }
-                
-            }   
-        } cout << endl; 
-    }   
-}
+                }   
+            } 
+        }
+        cout << endl;
+    }
+    }
 
 void playerMove(const vector<string>& gridLayout, pair<int,int>& playerPos, const string& keyPressed) {
     int newRow = playerPos.first;
