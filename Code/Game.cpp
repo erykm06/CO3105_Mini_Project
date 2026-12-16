@@ -21,12 +21,6 @@ const char chestSymbol = 'C';
 
 enum class FightResult {Won, Lost};
 
-/*Function that'll randomise the stats for everything to do with the game, so player stats, 
-weapon stats, how positions are laid on on the grid, etc.*/
-int randomNums(int low, int high) {
-    return rand() % (high-low+1) + low;
-}
-
 void returnMsg() {
 	cout << "Press enter to return." << endl;
 	string s;
@@ -46,7 +40,7 @@ void exitMsg() {
 }
 
 void draw(const vector<string>& gridLayout, const pair<int,int>& playerPos, const map<pair<int,int>, unique_ptr<Enemy>>& enemies, 
-    const set<pair<int, int>>& hiddenCells, const map<pair<int, int>, unique_ptr<Object>>& chest) {
+    const set<pair<int, int>>& hiddenCells, map<pair<int, int>, vector<unique_ptr<Object>>>& chest) {
     
     for(int row=0; row<static_cast<int>(gridLayout.size()); row++) {
         for(int col=0; col<static_cast<int>(gridLayout[row].size()); col++) {
@@ -267,12 +261,9 @@ void play() {
     enemies[{3,15}] = make_unique<Enemy>("Large Brute",210,30,'B');
     enemies[{1,18}] = make_unique<Enemy>("Final Boss",350,55,'F');
 
-    //The positions of chests, that'll contain loot and or power-ups (later will be randomised)
-    map<pair<int, int>, unique_ptr<Object>> chest;
-    chest[{1,1}] = make_unique<Food>("Apple",10);
-    chest[{2,2}] = make_unique<Weapon>("Dagger",30);
-    chest[{5,16}] = make_unique<Armour>("Spear",55);
-    chest[{7,16}] = make_unique<Armour>("Chainmail Armour",25);
+    //Positions of chests that can hold multiple items at once, using a map of vectors
+    map<pair<int, int>, vector<unique_ptr<Object>>> chest;
+    chest[{1,1}].push_back(make_unique<Food>());
 
 
     //The positions of hidden items, can be enemies or chests (later will be randomised)
