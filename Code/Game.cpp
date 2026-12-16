@@ -17,8 +17,11 @@ const char playerSymbol = '^';
 const char hiddenSymbol = '?';
 const char chestSymbol = 'C';
 
+//A fight in this game can only result in a win or loss
 enum class FightResult {Won, Lost};
 
+
+//Functions for slightly different confirmation messages depending on the situation, originally was just returnMsg
 void returnMsg() {
 	cout << "Press enter to return." << endl;
 	string s;
@@ -37,6 +40,7 @@ void exitMsg() {
 	getline(cin, s);
 }
 
+//Draw function that prints enemies, chests, and potentially some of the enemies and chests becoming hidden ('?') over the grid
 void draw(const vector<string>& gridLayout, const pair<int,int>& playerPos, const map<pair<int,int>, unique_ptr<Enemy>>& enemies, 
     const set<pair<int, int>>& hiddenCells, const map<pair<int,int>, unique_ptr<Object>>& chest) {
     
@@ -73,6 +77,7 @@ void draw(const vector<string>& gridLayout, const pair<int,int>& playerPos, cons
     }
 }
 
+//Function that handles player movement within the game using wasd keys, also handles the capitalisation using the transform function in the play function
 void playerMove(const vector<string>& gridLayout, pair<int,int>& playerPos, const string& keyPressed) {
     int newRow = playerPos.first;
     int newCol = playerPos.second;
@@ -87,6 +92,7 @@ void playerMove(const vector<string>& gridLayout, pair<int,int>& playerPos, cons
         return;
     }
 
+    //Below are out of bounds checks, for cases that player either would hit a wall or at the start, move backwards from the entry position
     if(newRow < 0 || newRow >= static_cast<int>(gridLayout.size()) || newCol < 0 || newCol >= static_cast<int>(gridLayout[newRow].size())) {
         cout << "Can't go that way!" << endl;
         returnMsg();
@@ -102,6 +108,7 @@ void playerMove(const vector<string>& gridLayout, pair<int,int>& playerPos, cons
     playerPos.second = newCol;
 }
 
+//Function that builds each playable character in the game, they have a weapon by default, the armour is accessible later from chest loot
 unique_ptr<Fighter> characterBuilder(const string& className, int health, int power, const string& weaponName, int weaponDamage) {
 
     unique_ptr<Fighter> character = make_unique<Fighter>(className, health, power);
@@ -127,6 +134,7 @@ unique_ptr<Fighter> chooseCharacter() {
     cout << "------Choose Your Character------" << endl;
     cout << "\n";
 
+    //Prints all relevant info about each class of player to choose from
     for(int i=0; i<static_cast<int>(candidates.size()); i++) {
         cout << i+1 << "." << candidates[i]->getName() << endl;
         cout << "\n";
@@ -151,13 +159,17 @@ unique_ptr<Fighter> chooseCharacter() {
             cout << "Invalid Choice!" << endl;
         }
     }
+    /*Whichever character the player chose is passed back to play, with the inputted string converted to integer,
+    and choice being -1 as the entries in the vector range from 0-2, actual choice was 1-3*/
     return std::move(candidates[stoi(choice)-1]);
 }
 
+//Function to handle all the logic once player goes on a cell that has an enemy on it which initiates the fight
 FightResult fightTurns(Fighter& mainChar, Enemy& enemyChar) {
 
     cout << "You've stumbled upon the "<<enemyChar.getName()<<"!" << endl;
     cout << "\n";
+    //Print a head to head matchup that contains the health of both the player and enemy, value is updated and printed every turn
     while (!mainChar.isDead() && !enemyChar.isDead()) {
         cout << mainChar.getName()+"("+::to_string(mainChar.getHealth())+"/"+::to_string(mainChar.getMaxHealth())+")" << endl;
         cout << "vs" << endl;
@@ -187,18 +199,23 @@ FightResult fightTurns(Fighter& mainChar, Enemy& enemyChar) {
             string itemName;
             getline(cin, itemName);
             
+            /*Check if the weapon that was inputted by the user to use is already equipped or not, 
+            so that user can't accidentally say they want to use an item that's already equipped which would lose them a turn 
+            and lose health*/ 
             if(itemName == mainChar.getWeaponName()) {
                 cout << mainChar.getWeaponName()+" is already equipped!" << endl;
                 continueMsg();
                 continue;
             }
-
+            
+            //Same as the weapon equipped check above but for armour
             if(itemName == mainChar.getArmourName()) {
                 cout << mainChar.getArmourName()+" is already equipped!" << endl;
                 continueMsg();
                 continue;
             }
             
+            //If user inputted an item that's not in their inventory
             if(!mainChar.use(itemName)) {
                 cout << "You don't have that item!" << endl;
                 continueMsg();
@@ -230,6 +247,7 @@ void play() {
 
     unique_ptr<Fighter> mainCharacter = chooseCharacter();
 
+    //Grid layout for the game, won't change and it'll only have characters such as enemies and chested printed on top of the empty cells
     vector<string>gridLayout = {
         "#################.##",
         "#..............#...#",
@@ -264,7 +282,7 @@ void play() {
 
     //The positions of chests, that'll contain loot
     map<pair<int, int>, unique_ptr<Object>> chest;
-    chest[{7,3}] = make_unique<Food>("Apple",30);
+    chest[{7,3}] = make_unique<Food>("Grapefruit",30);
     chest[{3,3}] = make_unique<Weapon>("Dagger",18);
     chest[{8,18}] = make_unique<Armour>("Spear",18);
     chest[{1,1}] = make_unique<Armour>("Chainmail Vest",4);
@@ -285,7 +303,8 @@ void play() {
         string keyPressed;
         getline(cin, keyPressed);
 
-        transform(keyPressed.begin(), keyPressed.end(), keyPressed.begin(), ::tolower); //convert input to lowercase so for example 'W' and 'w' both work
+        //convert input to lowercase so for example 'W' and 'w' both work
+        transform(keyPressed.begin(), keyPressed.end(), keyPressed.begin(), ::tolower); 
 
         //pressing q quits the game while the player is already in the game on the grid
         if(keyPressed == "q") playing = false;
@@ -313,6 +332,7 @@ void play() {
 
                 if (result == FightResult::Won) {
                     cout << "You defeated the "+enemyFound->second->getName()+"!" << endl;
+                    //The enemy is removed from the grid after it has been defeated and replaced with a '.' by default
                     enemies.erase(enemyFound);
                     continueMsg();
                 }
@@ -329,6 +349,7 @@ void play() {
             if(chestFound != chest.end()) {
                 string itemName = chestFound->second->getName();
                 mainCharacter->pickup(::move(chestFound->second));
+                //Same as with the enemy, after player has looted the chest, it's also removed from the grid
                 chest.erase(chestFound);
                 cout << "You found a "+itemName+"!" << endl;
                 continueMsg();
@@ -342,6 +363,7 @@ void menu() {
 
 	bool running = true;
 	while(running) {
+        //Title + menu screen with option selection
 		cout << "Dungeon Escape" << endl << "\n" << "1 - Play Game" << endl << "2 - Quit Game" << endl;
 		cout << "\n" << "Enter your choice (1 to Play, 2 to Quit): ";
 		
