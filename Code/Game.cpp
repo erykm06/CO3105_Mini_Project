@@ -135,7 +135,19 @@ FightResult fightTurns(Fighter& mainChar, Enemy& enemyChar) {
         cout << "vs" << endl;
         cout << enemyChar.getName()+"("+::to_string(enemyChar.getHealth())+"/"+::to_string(enemyChar.getMaxHealth())+")" << endl;
 
+        pause();
+        mainChar.attack(enemyChar);
+        cout << mainChar.getName()+" attacks "+enemyChar.getName()+"!" << endl;
+
+        //It's the enemy's turn to attacker after the player had their move
+        if(!enemyChar.isDead()) {
+            enemyChar.attack(mainChar);
+            cout << enemyChar.getName()+" attacks back!" << endl;
+        }
     }
+
+    if (mainChar.isDead()) return FightResult::Lost;
+    else return FightResult::Won;
 }
 
 void play() {
