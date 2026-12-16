@@ -191,7 +191,24 @@ void play() {
 
         if(keyPressed == "q") playing = false;
         else {
+            //So while the user hasn't quit the game the things below will be what happens during the playthrough.
             playerMove(gridLayout, playerPos, keyPressed);
+
+            auto enemyFound = enemies.find(playerPos);
+            if(enemyFound != enemies.end()) {
+                FightResult result = fightTurns(*mainCharacter, *enemyFound->second);
+
+                if (result == FightResult::Won) {
+                    cout << "You defeated the "+enemyFound->second->getName()+"!" << endl;
+                    enemies.erase(enemyFound);
+                    pause();
+                }
+                else {
+                    cout << "Game over!" << endl;
+                    pause();
+                    playing = false;
+                }
+            }
         }
     }
 
