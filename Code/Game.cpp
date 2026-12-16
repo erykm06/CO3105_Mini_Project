@@ -272,7 +272,8 @@ void play() {
     chest[{3,3}] = make_unique<Weapon>("Dagger",18);
     chest[{8,18}] = make_unique<Armour>("Spear",18);
     chest[{1,1}] = make_unique<Armour>("Chainmail Vest",4);
-    chest[{5,16}] = make_unique<Food>("Noodle Soup",50);
+    chest[{4,12}] = make_unique<Food>("Protein Bar",50);
+    chest[{5,16}] = make_unique<Food>("Noodle Soup",70);
     chest[{3,18}] = make_unique<Weapon>("Katana",30);
     chest[{1,14}] = make_unique<Armour>("Iron Plates",9);
 
@@ -287,13 +288,23 @@ void play() {
     //Main game loop
     while(playing) {
         draw(gridLayout, playerPos, enemies, hiddenCells, chest);
-        cout << "Move (W/A/S/D) or press Q to Quit" << endl;
+        cout << "Move (W/A/S/D), P to print current player stats or press Q to Quit" << endl;
         string keyPressed;
         getline(cin, keyPressed);
 
         transform(keyPressed.begin(), keyPressed.end(), keyPressed.begin(), ::tolower); //convert input to lowercase so for example 'W' and 'w' both work
 
+        //pressing q quits the game while the player is already in the game on the grid
         if(keyPressed == "q") playing = false;
+
+        /*pressing p will print out the current player stats for convenience, such as their current health, and inventory
+        using the << operator overloaded from part 1 to print out the information*/
+        else if(keyPressed == "p") {
+            cout << *mainCharacter << endl;
+            cout << "Inventory: " << endl << mainCharacter->getInventory() << endl;
+            continueMsg();
+        }
+
         else {
             //So while the user hasn't quit the game the things below will be what happens during the playthrough.
             playerMove(gridLayout, playerPos, keyPressed);
