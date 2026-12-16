@@ -138,7 +138,7 @@ unique_ptr<Fighter> chooseCharacter() {
         cout << "Weapon: " << candidates[i]->getInventory() << endl;
         cout << "\n";
     }
-    cout << "\n";
+
     cout << "FYI: The total damage the character you choose will deal is the Attacking Power + Weapon Value" << endl;
     cout << "i.e., 8 + 22 = 30 total for Ninja" << endl;
     cout << "\n";
@@ -274,7 +274,8 @@ void play() {
     chest[{1,1}] = make_unique<Armour>("Chainmail Vest",4);
     chest[{5,16}] = make_unique<Food>("Noodle Soup",50);
     chest[{3,18}] = make_unique<Weapon>("Katana",30);
-    chest[{1,13}] = make_unique<Armour>("Iron Plates",9);
+    chest[{1,14}] = make_unique<Armour>("Iron Plates",9);
+
 
 
 
