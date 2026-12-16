@@ -1,6 +1,5 @@
 #include "GameEntities.h"
 #include <stdexcept>
-#include <chrono>			//Library to use timed durations of some effects that'll be implemented in the game
 
 // -------------------- Object class ----------------------
 
