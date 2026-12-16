@@ -40,7 +40,7 @@ void exitMsg() {
 }
 
 void draw(const vector<string>& gridLayout, const pair<int,int>& playerPos, const map<pair<int,int>, unique_ptr<Enemy>>& enemies, 
-    const set<pair<int, int>>& hiddenCells, map<pair<int, int>, vector<unique_ptr<Object>>>& chest) {
+    const set<pair<int, int>>& hiddenCells, const map<pair<int,int>, unique_ptr<Object>>& chest) {
     
     for(int row=0; row<static_cast<int>(gridLayout.size()); row++) {
         for(int col=0; col<static_cast<int>(gridLayout[row].size()); col++) {
@@ -264,7 +264,8 @@ void play() {
     map<pair<int, int>, unique_ptr<Object>> chest;
     chest[{1,1}] = make_unique<Food>("Apple",10);
     chest[{2,2}] = make_unique<Weapon>("Dagger",30);
-    chest[{5,16}] = make_unique<Armour>("Chainmail suit",25);
+    chest[{5,16}] = make_unique<Armour>("Spear",55);
+    chest[{7,16}] = make_unique<Armour>("Chainmail Armour",25);
 
 
     //The positions of hidden items, can be enemies or chests (later will be randomised)
