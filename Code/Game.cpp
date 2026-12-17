@@ -6,6 +6,7 @@
 #include <utility>
 #include <algorithm>
 #include <cctype>
+#include <random>
 #include "GameEntities.h"
 using namespace std;
 
@@ -17,9 +18,15 @@ const char playerSymbol = '^';
 const char hiddenSymbol = '.';
 const char chestSymbol = 'C';
 
+//Random function so that stats such as player health and enemy damage aren't the exact same hardcoded into each run
+int randomRanges(int low, int high) {
+    static mt19937 engine(random_device{}());
+    uniform_int_distribution<int> dist(low, high);
+    return dist(engine);
+}
+
 //A fight in this game can only result in a win or loss
 enum class FightResult {Won, Lost};
-
 
 //Functions for slightly different confirmation messages depending on the situation, originally was just returnMsg
 void returnMsg() {
@@ -144,8 +151,7 @@ unique_ptr<Fighter> chooseCharacter() {
         cout << "\n";
     }
 
-    cout << "FYI: The total damage the character you choose will deal is the Attacking Power + Weapon Value" << endl;
-    cout << "i.e., 8 + 22 = 30 total for Ninja" << endl;
+    cout << "FYI: Total damage per hit = attacking power + weapon damage value" << endl;
     cout << "\n";
     
     string choice;
