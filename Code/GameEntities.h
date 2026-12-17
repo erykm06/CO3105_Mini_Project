@@ -65,6 +65,7 @@ public:
 
 	void use(Player& player) override;
 
+	//Returns true after a food item has been 'consumed' so then it's removed from the player's inventory
 	bool isConsumed() const override;
 	// Add any protected/private member variables if needed
 
@@ -139,6 +140,7 @@ public:
 	bool use(const string& name);
 
 	// Add any member functions if needed
+	//Only fighter, healer (Part 1) and enemy (Part 2) can be created as its abstract
 	virtual string getPlayerType() const = 0;
 
 	//These will be only used for checking if player already has a certain weapon / armour equipped for the game in Part 2
@@ -154,7 +156,7 @@ protected:
 	int health_;
 	int maxHealth_;
 
-	/*The inventory will take care of freeing these once the player object / item is removed, 
+	/*The inventory will take care of freeing these once the player's object / item is removed, 
 	so they shouldn't be manually deleted, in player and not fighter as any player can use weapons or armour*/
 	Weapon* weapon_ = nullptr;
 	Armour* armour_ = nullptr;
@@ -187,7 +189,7 @@ public:
 	// Return the attacking power of the player
 	int getAttackingPower() const;
 
-	// Attack the specified player
+	// Attack the specified player, power + weapon value - target's armour = total damage for the attack
 	void attack(Player& other);
 
 	// Add any other functions if needed
@@ -213,7 +215,7 @@ public:
 	// Return the healing power of the player
 	int getHealingPower() const;
 
-	// Heal the specified player
+	// Heal the specified player, capped to the player's max health
 	void heal(Player& other);
 
 	// Add any other functions if needed
