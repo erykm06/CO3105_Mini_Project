@@ -127,7 +127,7 @@ unique_ptr<Fighter> chooseCharacter() {
 
     //Making 3 different initial character classes for the user to choose from, each having their own strengths and weaknesses.
     candidates.push_back(characterBuilder("Knight",145,7,"Rusty Sword",6));
-    candidates.push_back(characterBuilder("Archer",90,10,"Damaged Bow",8));
+    candidates.push_back(characterBuilder("Archer",100,10,"Damaged Bow",8));
     candidates.push_back(characterBuilder("Ninja",55,22,"Blunt Shurikens",13));
 
     //Menu for character selection after the player chooses to play the game
@@ -292,8 +292,8 @@ void play() {
     chest[{1,1}] = make_unique<Armour>("Chainmail Vest",4);
     chest[{4,12}] = make_unique<Food>("Protein Bar",50);
     chest[{5,16}] = make_unique<Food>("Noodle Soup",70);
-    chest[{3,18}] = make_unique<Weapon>("Katana",30);
-    chest[{1,14}] = make_unique<Armour>("Iron Plates",9);
+    chest[{1,14}] = make_unique<Weapon>("Katana",30);
+    chest[{3,18}] = make_unique<Armour>("Iron Plates",9);
     chest[{5,3}] = make_unique<Food>("Shawarma",40);
 
     //The positions of hidden items, can be enemies or chests
