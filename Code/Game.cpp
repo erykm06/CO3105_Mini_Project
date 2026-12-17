@@ -184,7 +184,7 @@ FightResult fightTurns(Fighter& mainChar, Enemy& enemyChar) {
 
         //User gets a selection of what to do per turn in combat rather than just automatically exchanging attacks with the enemy
         cout << "1. Attack" << endl;
-        cout << "2. Use item / power-up" << endl;
+        cout << "2. Swap gear / eat food" << endl;
         string choice;
         getline(cin, choice);
 
@@ -287,22 +287,22 @@ void play() {
 
     enemies[{1,13}] = make_unique<Enemy>("Large Brute",randomRange(100,125),randomRange(13,15),'B');
     enemies[{4,18}] = make_unique<Enemy>("Large Brute",randomRange(100,125),randomRange(13,15),'B');
-    enemies[{3,16}] = make_unique<Enemy>("Large Brute",randomRange(115,140),randomRange(16,18),'B');
+    enemies[{3,16}] = make_unique<Enemy>("Large Brute",randomRange(115,130),randomRange(15,17),'B');
 
-    enemies[{1,17}] = make_unique<Enemy>("Final Boss",randomRange(230,270),randomRange(19,22),'F');
+    enemies[{1,17}] = make_unique<Enemy>("Final Boss",randomRange(220,240),randomRange(26,28),'F');
 
     //The positions of chests, that'll contain loot
     map<pair<int, int>, unique_ptr<Object>> chest;
     chest[{7,3}] = make_unique<Food>("Grapefruit",randomRange(35,45));
-    chest[{3,3}] = make_unique<Weapon>("Dagger",randomRange(16,22));
-    chest[{8,18}] = make_unique<Weapon>("Spear",randomRange(16,22));
+    chest[{3,3}] = make_unique<Weapon>("Dagger",randomRange(14,16));
+    chest[{8,18}] = make_unique<Weapon>("Spear",randomRange(14,16));
     chest[{1,1}] = make_unique<Armour>("Chainmail Vest",randomRange(3,5));
     chest[{4,12}] = make_unique<Food>("Protein Bar",randomRange(55,75));
     chest[{5,16}] = make_unique<Food>("Noodle Soup",randomRange(75,95));
     chest[{1,14}] = make_unique<Weapon>("Katana",randomRange(25,40));
-    chest[{3,18}] = make_unique<Armour>("Iron Plates",randomRange(6,10));
+    chest[{3,18}] = make_unique<Armour>("Iron Plates",randomRange(11,13));
     chest[{5,3}] = make_unique<Food>("Shawarma",randomRange(50,70));
-    chest[{2,17}] = make_unique<Food>("Meatballs",randomRange(110,160));
+    chest[{2,17}] = make_unique<Food>("Meatballs",randomRange(50,70));
 
     //The positions of hidden enemies
     set<pair<int, int>> hiddenCells;
