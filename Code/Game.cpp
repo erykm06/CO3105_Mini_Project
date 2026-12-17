@@ -272,12 +272,16 @@ void play() {
     enemies[{5,1}] = make_unique<Enemy>("Minion",30,3,'M');
     enemies[{8,6}] = make_unique<Enemy>("Minion",45,7,'M');
     enemies[{8,15}] = make_unique<Enemy>("Minion",45,7,'M');
+
     enemies[{1,3}] = make_unique<Enemy>("Small Brute",85,11,'b');
-    enemies[{5,3}] = make_unique<Enemy>("Small Brute",85,11,'b');
+    enemies[{5,4}] = make_unique<Enemy>("Small Brute",85,11,'b');
     enemies[{6,10}] = make_unique<Enemy>("Small Brute",85,11,'b');
     enemies[{6,16}] = make_unique<Enemy>("Small Brute",85,11,'b');
+
     enemies[{1,13}] = make_unique<Enemy>("Large Brute",110,13,'B');
     enemies[{4,18}] = make_unique<Enemy>("Large Brute",110,13,'B');
+    enemies[{3,16}] = make_unique<Enemy>("Large Brute",110,13,'B');
+
     enemies[{1,17}] = make_unique<Enemy>("Final Boss",240,20,'F');
 
     //The positions of chests, that'll contain loot
@@ -290,11 +294,12 @@ void play() {
     chest[{5,16}] = make_unique<Food>("Noodle Soup",70);
     chest[{3,18}] = make_unique<Weapon>("Katana",30);
     chest[{1,14}] = make_unique<Armour>("Iron Plates",9);
+    chest[{5,3}] = make_unique<Food>("Shawarma",40);
 
     //The positions of hidden items, can be enemies or chests
     set<pair<int, int>> hiddenCells;
-    //hiddenCells.insert({7,3});
-    //hiddenCells.insert({8,7});
+    hiddenCells.insert({5,3});
+    hiddenCells.insert({5,4});
 
     //Main game loop
     while(playing) {
