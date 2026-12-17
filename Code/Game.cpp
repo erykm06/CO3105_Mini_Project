@@ -294,13 +294,13 @@ void play() {
     //The positions of chests, that'll contain loot
     map<pair<int, int>, unique_ptr<Object>> chest;
     chest[{7,3}] = make_unique<Food>("Grapefruit",randomRange(35,45));
-    chest[{3,3}] = make_unique<Weapon>("Dagger",randomRange(14,16));
-    chest[{8,18}] = make_unique<Weapon>("Spear",randomRange(14,16));
-    chest[{1,1}] = make_unique<Armour>("Chainmail Vest",randomRange(3,5));
+    chest[{3,3}] = make_unique<Weapon>("Dagger",randomRange(11,13));
+    chest[{8,18}] = make_unique<Weapon>("Spear",randomRange(11,13));
+    chest[{1,1}] = make_unique<Armour>("Chainmail Vest",4);
     chest[{4,12}] = make_unique<Food>("Protein Bar",randomRange(55,75));
     chest[{5,16}] = make_unique<Food>("Noodle Soup",randomRange(75,95));
-    chest[{1,14}] = make_unique<Weapon>("Katana",randomRange(25,40));
-    chest[{3,18}] = make_unique<Armour>("Iron Plates",randomRange(11,13));
+    chest[{1,14}] = make_unique<Weapon>("Katana",randomRange(32,36));
+    chest[{3,18}] = make_unique<Armour>("Iron Plates",14);
     chest[{5,3}] = make_unique<Food>("Shawarma",randomRange(50,70));
     chest[{2,17}] = make_unique<Food>("Meatballs",randomRange(50,70));
 
