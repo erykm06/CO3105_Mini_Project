@@ -22,6 +22,8 @@ the player (^), walls (#), enemies (M,b,B,F), treasure chests (C), empty cells (
 The aim is to navigate around the grind for loot and to beat the final boss in order to escape the grid (dungeon).
 
 
+
+
 ## Design comparison to Week 10 Checkpoint submission:
 
 - PvE template retained, where you control the player and fight the computer

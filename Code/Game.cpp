@@ -356,9 +356,8 @@ void play() {
             }
         }
     }
-
-
 }
+
 void menu() {
 
 	bool running = true;
