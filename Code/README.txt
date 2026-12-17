@@ -2,8 +2,8 @@
 
 ## 1. Initial setup and Menu (Play and Quit Game)
 
-To run the game for part 2 of this project, run make, then write ./Game instead of ./main in the terminal making sure you're in the directory 
-with all the files in, as you would've done for part 1. The menu should show up first.
+To run the game for part 2 of this project, run make, then write ./Game instead of ./main in the making sure you're in the directory 
+with all the files in. The game menu screen should show up first.
 
 Upon running the game, the player will be welcomed with a Menu screen, 
 where they have 2 choices, 1. to Play the game straight away and 2. to Quit the game. 
