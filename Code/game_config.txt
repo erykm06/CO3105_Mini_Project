@@ -1,0 +1,35 @@
+#File that'll include all the hardcoded and rendomised elements to the game, such as the grid, players, enemies and items
+
+grid,#################.##
+grid,#..............#...#
+grid,#####..######.##..##
+grid,##.......###.....#.#
+grid,#..###....##....##.#
+grid,#.#....#...#...#...#
+grid,#..##..##..#.......#
+grid,#...######...#######
+grid,#..........#.......#
+grid,#.##################
+
+startingPlayerPos,9,1
+exitPos,0,17
+
+#Player class, parameters, minHealth, maxHealth, power, weaponName, minDamage, maxDamage (min and maxes are randomised)
+player,Knight,140,150,7,Rusty Sword,5,7
+player,Archer,95,105,10,Damaged Bow,7,9
+player,Ninja,50,60,22,Blunt Shurikens,11,15
+
+#Enemy class, parameters, row, col, name, minHealth, maxHealth, minDamage, maxDamage, symbol
+enemy,5,1,Minion,25,35,2,5,M
+enemy,8,6,Minion,35,50,5,9,M
+enemy,8,15,Minion,35,50,5,9,M
+enemy,1,3,Small Brute,80,95,10,13,b
+enemy,5,4,Small Brute,80,90,11,13,b
+enemy,6,10,Small Brute,70,80,9,12,b
+enemy,6,16,Small Brute,75,85,11,13,b
+enemy,1,13,Large Brute,100,125,13,15,B
+enemy,4,18,Large Brute,100,125,13,15,B
+enemy,3,16,Large Brute,115,130,15,17,B
+enemy,1,17,Final Boss,220,240,26,28,F
+
+#Item class found in chests, can be of different types, parameters, row, col, type, name, minValue, maxValue

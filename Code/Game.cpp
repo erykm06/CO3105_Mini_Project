@@ -184,7 +184,7 @@ FightResult fightTurns(Fighter& mainChar, Enemy& enemyChar) {
 
         //User gets a selection of what to do per turn in combat rather than just automatically exchanging attacks with the enemy
         cout << "1. Attack" << endl;
-        cout << "2. Swap gear / eat food" << endl;
+        cout << "2. Swap gear / eat food (Hint: Make sure to equip armour here as it won't be auto equipped)" << endl;
         string choice;
         getline(cin, choice);
 
