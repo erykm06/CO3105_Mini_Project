@@ -11,7 +11,7 @@
 using namespace std;
 
 #define CLS "\033[2J\033[H"
-//Note to self: In linux test add cls to program to see whether it provides cleaner outputs
+
 
 //Symbols for the player and hidden loot / hidden enemies that'll be visible on the playable grid.
 const char playerSymbol = '^';
@@ -139,6 +139,7 @@ unique_ptr<Fighter> chooseCharacter() {
     candidates.push_back(characterBuilder("Ninja",randomRange(50,60),22,"Blunt Shurikens",randomRange(11,15)));
 
     //Menu for character selection after the player chooses to play the game
+    cout << CLS;
     cout << "------Choose Your Character------" << endl;
     cout << "\n";
 
@@ -175,9 +176,10 @@ unique_ptr<Fighter> chooseCharacter() {
 FightResult fightTurns(Fighter& mainChar, Enemy& enemyChar) {
 
     cout << "You've stumbled upon the "<<enemyChar.getName()<<"!" << endl;
-    cout << "\n";
+    continueMsg();
     //Print a head to head matchup that contains the health of both the player and enemy, value is updated and printed every turn
     while (!mainChar.isDead() && !enemyChar.isDead()) {
+        cout << CLS;
         cout << mainChar.getName()+"("+::to_string(mainChar.getHealth())+"/"+::to_string(mainChar.getMaxHealth())+")" << endl;
         cout << "vs" << endl;
         cout << enemyChar.getName()+"("+::to_string(enemyChar.getHealth())+"/"+::to_string(enemyChar.getMaxHealth())+")" << endl;
@@ -312,6 +314,7 @@ void play() {
 
     //Main game loop
     while(playing) {
+        cout << CLS;
         draw(gridLayout, playerPos, enemies, hiddenCells, chest);
         cout << "Move (W/A/S/D), P to print current player stats or press Q to Quit" << endl;
         string keyPressed;
@@ -326,6 +329,7 @@ void play() {
         /*pressing p will print out the current player stats for convenience, such as their current health, and inventory
         using the << operator overloaded from part 1 to print out the information*/
         else if(keyPressed == "p") {
+            cout << CLS;
             cout << *mainCharacter << endl;
             cout << "Inventory: " << endl << mainCharacter->getInventory() << endl;
             continueMsg();
@@ -335,6 +339,7 @@ void play() {
             //So while the user hasn't quit the game the things below will be what happens during the playthrough.
             playerMove(gridLayout, playerPos, keyPressed);
             if(playerPos == exitPos) {
+                cout << CLS;
                 cout << "You won!" << endl;
                 exitMsg();
                 playing = false;
@@ -351,6 +356,7 @@ void play() {
                     continueMsg();
                 }
                 else {
+                    cout << CLS;
                     cout << "Game over!" << endl;
                     exitMsg();
                     playing = false;
@@ -377,6 +383,7 @@ void menu() {
 	bool running = true;
 	while(running) {
         //Title + menu screen with option selection
+        cout << CLS;
 		cout << "Dungeon Escape" << endl << "\n" << "1 - Play Game" << endl << "2 - Quit Game" << endl;
 		cout << "\n" << "Enter your choice (1 to Play, 2 to Quit): ";
 		
