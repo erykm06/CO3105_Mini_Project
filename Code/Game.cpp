@@ -10,7 +10,7 @@
 #include "GameEntities.h"
 using namespace std;
 
-#define CLS "\033[2J\033[H"
+#define CLS "\033[2J\033[H";
 
 
 //Symbols for the player and hidden loot / hidden enemies that'll be visible on the playable grid.
@@ -48,7 +48,7 @@ void exitMsg() {
 	getline(cin, s);
 }
 
-//Draw function that prints enemies, chests, and potentially some of the enemies and chests becoming hidden ('?') over the grid
+//Draw function that prints enemies, chests, and potentially some of the enemies and chests becoming hidden ('.') over the grid
 void draw(const vector<string>& gridLayout, const pair<int,int>& playerPos, const map<pair<int,int>, unique_ptr<Enemy>>& enemies, 
     const set<pair<int, int>>& hiddenCells, const map<pair<int,int>, unique_ptr<Object>>& chest) {
     
@@ -136,7 +136,7 @@ unique_ptr<Fighter> chooseCharacter() {
     //Making 3 different initial character classes for the user to choose from, each having their own strengths and weaknesses.
     candidates.push_back(characterBuilder("Knight",randomRange(140,150),7,"Rusty Sword",randomRange(5,7)));
     candidates.push_back(characterBuilder("Archer",randomRange(95,105),10,"Damaged Bow",randomRange(7,9)));
-    candidates.push_back(characterBuilder("Ninja",randomRange(50,60),22,"Blunt Shurikens",randomRange(11,15)));
+    candidates.push_back(characterBuilder("Ninja",randomRange(53,60),22,"Blunt Shurikens",randomRange(11,15)));
 
     //Menu for character selection after the player chooses to play the game
     cout << CLS;
@@ -256,7 +256,7 @@ void play() {
 
     unique_ptr<Fighter> mainCharacter = chooseCharacter();
 
-    //Grid layout for the game, won't change and it'll only have characters such as enemies and chested printed on top of the empty cells
+    //Grid layout for the game, won't change and it'll only have characters such as enemies and chests printed on top of the empty cells
     vector<string>gridLayout = {
         "#################.##",
         "#..............#...#",
@@ -291,11 +291,11 @@ void play() {
     enemies[{4,18}] = make_unique<Enemy>("Large Brute",randomRange(100,125),randomRange(13,15),'B');
     enemies[{3,16}] = make_unique<Enemy>("Large Brute",randomRange(115,130),randomRange(15,17),'B');
 
-    enemies[{1,17}] = make_unique<Enemy>("Final Boss",randomRange(220,240),randomRange(26,28),'F');
+    enemies[{1,17}] = make_unique<Enemy>("Final Boss",randomRange(370,390),randomRange(29,31),'F');
 
     //The positions of chests, that'll contain loot
     map<pair<int, int>, unique_ptr<Object>> chest;
-    chest[{7,3}] = make_unique<Food>("Grapefruit",randomRange(35,45));
+    chest[{7,3}] = make_unique<Food>("Apple",randomRange(35,45));
     chest[{3,3}] = make_unique<Weapon>("Dagger",randomRange(11,13));
     chest[{8,18}] = make_unique<Weapon>("Spear",randomRange(11,13));
     chest[{1,1}] = make_unique<Armour>("Chainmail Vest",4);
@@ -371,7 +371,7 @@ void play() {
                 mainCharacter->pickup(::move(chestFound->second));
                 //Same as with the enemy, after player has looted the chest, it's also removed from the grid
                 chest.erase(chestFound);
-                cout << "You found a "+itemName+"!" << endl;
+                cout << "You found: "+itemName+"!" << endl;
                 continueMsg();
             }
         }
