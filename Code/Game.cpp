@@ -14,7 +14,7 @@ using namespace std;
 
 //Symbols for the player and hidden loot / hidden enemies that'll be visible on the playable grid.
 const char playerSymbol = '^';
-const char hiddenSymbol = '?';
+const char hiddenSymbol = '.';
 const char chestSymbol = 'C';
 
 //A fight in this game can only result in a win or loss
@@ -298,8 +298,8 @@ void play() {
 
     //The positions of hidden items, can be enemies or chests
     set<pair<int, int>> hiddenCells;
-    hiddenCells.insert({5,3});
     hiddenCells.insert({5,4});
+    hiddenCells.insert({4,18});
 
     //Main game loop
     while(playing) {
