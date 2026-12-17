@@ -2,7 +2,7 @@
 
 ## 1. Initial setup and Menu (Play and Quit Game)
 
-To run the game for part 2 of this project, write ./Game instead of ./main in the terminal making sure you're in the directory 
+To run the game for part 2 of this project, run make, then write ./Game instead of ./main in the terminal making sure you're in the directory 
 with all the files in, as you would've done for part 1. The menu should show up first.
 
 Upon running the game, the player will be welcomed with a Menu screen, 
@@ -15,16 +15,16 @@ Once user selects 1, they'll be taken to a player class selection menu, where th
 Knight, Archer, or Ninja, each have their strengths and weaknesses, primarily the idea being that less health = more total damage and vice versa.
 Each class also has a different starting weapon, but they'll be able to collect and use different ones from chests,
 by default, the player you choose only has the starting weapon, they'll be able to find new weapons, armour, and food to heal,
-throughout playing the game, via. chests.
+throughout playing the game, via chests.
 
 After the user selects their character a grid will be printed, showing various things such as, 
 the player (^), walls (#), enemies (M,b,B,F), treasure chests (C), empty cells (.), the exit after F, which is also an empty cell between the top walls.
-The aim is to navigate around the grind for loot and to beat the final boss in order to escape the grid (dungeon).
+The aim is to navigate around the for better loot and to beat the final boss in order to escape the grid (dungeon).
 If your health reaches 0 at any point of the run, you die and the game is over, you'll be sent back to the menu to play again.
 
 As the player, you traverse the grid with WASD, you can also press 'Q' to quit to the main menu from this point onwards, but progress won't be saved.
 
-Enemies have different symbols so you can differentiate between each before engaging in combat, above they're order in difficulty so 
+Enemies have different symbols so you can differentiate between each before engaging in combat, they're ordered in difficulty so 
 for example you'll have a much easier time fighting an M (Minion) than a B (Large Brute) so prepare well.
 
 In the same menu where you move around the grid, you're also able to print the current stats of your player with 'P',
@@ -34,7 +34,7 @@ As some enemies are hidden under empty cells ('.'), you may encounter a few scat
 so no it's not a bug that you randomly engage in a fight while traversing.
 
 In this game your damage = player attacking power + weapon value, for the enemies, it's their attacking power - your armour if you have any.
-Some stats such as your player's health, weapon damage, armour that you may equip, etc. is slightly randomised (+-5 to 10% from their initial tested values)
+Some stats such as your player's health, weapon damage, food healing amount that you may equip, etc. is slightly randomised within set ranges
 so that each run isn't exactly the same.
 
 It's advised to try to open as many chests and consequently defeat as much of the smaller enemies as possible first, 
@@ -52,8 +52,7 @@ as eating your food still triggers an attack from the enemy on the same turn.
 - Turn based where you always initiate the attack, there's no option to back away / flee from the fight.
 - You are given two options, either 1 to attack using your current weapon, or 2 to check your inventory and use an item,
   whether that's swapping to a different weapon, equipping / swapping armour, or eating food to heal.
-- Any action that is performed counts as your turn being used, regardless if you attacked or not, attacking and using are treated
-  as using up a turn.
+- Any action that is performed counts as your turn being used, regardless if you specifically attacked or just used one of your items.
 - After that the enemy will attack you and it'll be your turn once again until either you or the enemy dies.
 
 Any invalid input, for example, incorrectly spelling an item that you wanted to use won't cost a turn, you'll just be reprompted.
@@ -68,14 +67,14 @@ the final boss in order to escape and win the game
 - Also no timed duration to them as it is a turn based game, so it'd be rather a power-up for a no. turns.
 - No specific save feature.
 
-##Further potential future implementations:
+## Further potential future implementations:
 
 - A parser to load the config text file, instead of having the setup alongside the rest of the code in Game.cpp
 
 - How to Play and control menus, not many controls in this game and are already printed once you're in the game, also how to play, this README already
   serves as that so didn't find a need to add these for the current state of the game.
 
-- Extending the randomness to player, enemy, chest, wall, exit positions, where essentially everytime the game was played,
+- Extending the randomness to player, enemy, chest, wall, exit positions, where essentially every time the game was played,
   it'd be a slightly different experience overall
 
 - Changing the chest type from a map to a map of vectors in order to allow multiple items to be stored in chests, 
