@@ -63,6 +63,7 @@ public:
 	// Add any member functions if needed
 	string getType() const override;
 
+	//Heals the player, if the heal exceeds the player's max health, health will be set to the max health
 	void use(Player& player) override;
 
 	//Returns true after a food item has been 'consumed' so then it's removed from the player's inventory
@@ -82,6 +83,7 @@ public:
 	// Add any member functions if needed
 	string getType() const override;
 
+	//Equips the weapon, if one is already equipped, it'll be replaced but not removed from the inventory unlike with food
 	void use(Player& player) override;
 	// Add any protected/private member variables if needed
 
@@ -98,6 +100,7 @@ public:
 	// Add any member functions if needed
 	string getType() const override;
 
+	//Equip armour, replaced by the new one equipped if the player already has armour on
 	void use(Player& player) override;
 	// Add any protected/private member variables if needed
 
