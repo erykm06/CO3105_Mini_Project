@@ -10,8 +10,8 @@
 #include "GameEntities.h"
 using namespace std;
 
+//Clearing the screen to make the gameplay smoother on the terminal
 #define CLS "\033[2J\033[H";
-
 
 //Symbols for the player and hidden loot / hidden enemies that'll be visible on the playable grid.
 const char playerSymbol = '^';
@@ -52,12 +52,14 @@ void exitMsg() {
 void draw(const vector<string>& gridLayout, const pair<int,int>& playerPos, const map<pair<int,int>, unique_ptr<Enemy>>& enemies, 
     const set<pair<int, int>>& hiddenCells, const map<pair<int,int>, unique_ptr<Object>>& chest) {
     
+    //Goes through the entire grid and draws each entity based on the positions they were declared in, in play()
     for(int row=0; row<static_cast<int>(gridLayout.size()); row++) {
         for(int col=0; col<static_cast<int>(gridLayout[row].size()); col++) {
             if(row == playerPos.first && col == playerPos.second) cout << playerSymbol;
             else {
                 auto enemy = enemies.find({row, col});
                 if (enemy != enemies.end()) {
+                    //If a hidden cell was declared in the same position as an enemy, it'll draw the hidden cell over the enemy symbol
                     if(hiddenCells.count({row, col}) > 0) {
                         cout << hiddenSymbol;
                     }
@@ -67,20 +69,14 @@ void draw(const vector<string>& gridLayout, const pair<int,int>& playerPos, cons
                 }
                 else {
                     auto chests = chest.find({row, col});
-                    if (chests != chest.end()) {
-                        if(hiddenCells.count({row, col}) > 0) {
-                            cout << hiddenSymbol;
-                        }
-                        else {
-                            cout << chestSymbol;
-                        }
-                    }
+                    if (chests != chest.end()) cout << chestSymbol;
                     else {
                         cout << gridLayout[row][col];
                     }
                 }   
             } 
         }
+        //Retain the shape of the grid, without this after the elements were drawn, the grid wasn't uniform on the sides
         cout << endl;
     }
 }
