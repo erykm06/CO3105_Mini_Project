@@ -18,8 +18,9 @@ const char playerSymbol = '^';
 const char hiddenSymbol = '.';
 const char chestSymbol = 'C';
 
-//Random function so that stats such as player health and enemy damage aren't the exact same hardcoded into each run
-int randomRanges(int low, int high) {
+/*Random function so that stats such as player health and enemy damage aren't the exact same hardcoded into each run,
+as it's a uniform distribution, all the values within the range are as equally likely to be generated*/
+int randomRange(int low, int high) {
     static mt19937 engine(random_device{}());
     uniform_int_distribution<int> dist(low, high);
     return dist(engine);
@@ -133,9 +134,9 @@ unique_ptr<Fighter> chooseCharacter() {
     vector<unique_ptr<Fighter>> candidates;
 
     //Making 3 different initial character classes for the user to choose from, each having their own strengths and weaknesses.
-    candidates.push_back(characterBuilder("Knight",145,7,"Rusty Sword",6));
-    candidates.push_back(characterBuilder("Archer",100,10,"Damaged Bow",8));
-    candidates.push_back(characterBuilder("Ninja",55,22,"Blunt Shurikens",13));
+    candidates.push_back(characterBuilder("Knight",randomRange(140,150),7,"Rusty Sword",randomRange(5,7)));
+    candidates.push_back(characterBuilder("Archer",randomRange(95,105),10,"Damaged Bow",randomRange(7,9)));
+    candidates.push_back(characterBuilder("Ninja",randomRange(50,60),22,"Blunt Shurikens",randomRange(11,15)));
 
     //Menu for character selection after the player chooses to play the game
     cout << "------Choose Your Character------" << endl;
@@ -275,32 +276,32 @@ void play() {
 
     //The enemy positions that'll be drawn on the grid
     map<pair<int,int>, unique_ptr<Enemy>> enemies;
-    enemies[{5,1}] = make_unique<Enemy>("Minion",30,3,'M');
-    enemies[{8,6}] = make_unique<Enemy>("Minion",45,7,'M');
-    enemies[{8,15}] = make_unique<Enemy>("Minion",45,7,'M');
+    enemies[{5,1}] = make_unique<Enemy>("Minion",randomRange(25,35),randomRange(2,5),'M');
+    enemies[{8,6}] = make_unique<Enemy>("Minion",randomRange(35,50),randomRange(5,9),'M');
+    enemies[{8,15}] = make_unique<Enemy>("Minion",randomRange(35,50),randomRange(5,9),'M');
 
-    enemies[{1,3}] = make_unique<Enemy>("Small Brute",85,11,'b');
-    enemies[{5,4}] = make_unique<Enemy>("Small Brute",85,11,'b');
-    enemies[{6,10}] = make_unique<Enemy>("Small Brute",85,11,'b');
-    enemies[{6,16}] = make_unique<Enemy>("Small Brute",85,11,'b');
+    enemies[{1,3}] = make_unique<Enemy>("Small Brute",randomRange(80,95),randomRange(10,13),'b');
+    enemies[{5,4}] = make_unique<Enemy>("Small Brute",randomRange(80,90),randomRange(11,13),'b');
+    enemies[{6,10}] = make_unique<Enemy>("Small Brute",randomRange(70,80),randomRange(9,12),'b');
+    enemies[{6,16}] = make_unique<Enemy>("Small Brute",randomRange(75,85),randomRange(11,13),'b');
 
-    enemies[{1,13}] = make_unique<Enemy>("Large Brute",110,13,'B');
-    enemies[{4,18}] = make_unique<Enemy>("Large Brute",110,13,'B');
-    enemies[{3,16}] = make_unique<Enemy>("Large Brute",110,13,'B');
+    enemies[{1,13}] = make_unique<Enemy>("Large Brute",randomRange(100,125),randomRange(13,15),'B');
+    enemies[{4,18}] = make_unique<Enemy>("Large Brute",randomRange(100,125),randomRange(13,15),'B');
+    enemies[{3,16}] = make_unique<Enemy>("Large Brute",randomRange(115,140),randomRange(16,18),'B');
 
-    enemies[{1,17}] = make_unique<Enemy>("Final Boss",240,20,'F');
+    enemies[{1,17}] = make_unique<Enemy>("Final Boss",randomRange(230,270),randomRange(19,22),'F');
 
     //The positions of chests, that'll contain loot
     map<pair<int, int>, unique_ptr<Object>> chest;
-    chest[{7,3}] = make_unique<Food>("Grapefruit",30);
-    chest[{3,3}] = make_unique<Weapon>("Dagger",18);
-    chest[{8,18}] = make_unique<Weapon>("Spear",18);
-    chest[{1,1}] = make_unique<Armour>("Chainmail Vest",4);
-    chest[{4,12}] = make_unique<Food>("Protein Bar",50);
-    chest[{5,16}] = make_unique<Food>("Noodle Soup",70);
-    chest[{1,14}] = make_unique<Weapon>("Katana",30);
-    chest[{3,18}] = make_unique<Armour>("Iron Plates",9);
-    chest[{5,3}] = make_unique<Food>("Shawarma",40);
+    chest[{7,3}] = make_unique<Food>("Grapefruit",randomRange(25,35));
+    chest[{3,3}] = make_unique<Weapon>("Dagger",randomRange(16,22));
+    chest[{8,18}] = make_unique<Weapon>("Spear",randomRange(16,22));
+    chest[{1,1}] = make_unique<Armour>("Chainmail Vest",randomRange(3,5));
+    chest[{4,12}] = make_unique<Food>("Protein Bar",randomRange(45,55));
+    chest[{5,16}] = make_unique<Food>("Noodle Soup",randomRange(60,80));
+    chest[{1,14}] = make_unique<Weapon>("Katana",randomRange(25,40));
+    chest[{3,18}] = make_unique<Armour>("Iron Plates",randomRange(6,10));
+    chest[{5,3}] = make_unique<Food>("Shawarma",randomRange(35,50));
 
     //The positions of hidden items, can be enemies or chests
     set<pair<int, int>> hiddenCells;
