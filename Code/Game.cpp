@@ -128,7 +128,7 @@ unique_ptr<Fighter> chooseCharacter() {
     //Making 3 different initial character classes for the user to choose from, each having their own strengths and weaknesses.
     candidates.push_back(characterBuilder("Knight",145,7,"Rusty Sword",6));
     candidates.push_back(characterBuilder("Archer",90,10,"Damaged Bow",8));
-    candidates.push_back(characterBuilder("Ninja",45,22,"Blunt Shurikens",13));
+    candidates.push_back(characterBuilder("Ninja",55,22,"Blunt Shurikens",13));
 
     //Menu for character selection after the player chooses to play the game
     cout << "------Choose Your Character------" << endl;
@@ -284,7 +284,7 @@ void play() {
     map<pair<int, int>, unique_ptr<Object>> chest;
     chest[{7,3}] = make_unique<Food>("Grapefruit",30);
     chest[{3,3}] = make_unique<Weapon>("Dagger",18);
-    chest[{8,18}] = make_unique<Armour>("Spear",18);
+    chest[{8,18}] = make_unique<Weapon>("Spear",18);
     chest[{1,1}] = make_unique<Armour>("Chainmail Vest",4);
     chest[{4,12}] = make_unique<Food>("Protein Bar",50);
     chest[{5,16}] = make_unique<Food>("Noodle Soup",70);
